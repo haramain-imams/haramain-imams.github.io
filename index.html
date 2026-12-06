@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جدول أئمة الحرمين الشريفين</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: formal, calm, reverent — the weekly notice board of the two holy mosques.
+   IDEA: the approved "قصة جوال" poster turned into a living page: same cards, per day, editable.
+   PICTURE: the schedule itself — five large prayer rows under the mosque banner.
+   COLOUR and TYPE: Haram green / Nabawi gold on warm parchment; Noto Kufi for names, IBM Plex for text.
+   LAYOUT: one phone column (max 520px): header, mosque switch, tools, day chips, rows, footer. */
+:root{color-scheme:light dark;--bg:light-dark(#ece6d9,#14130f);--card:light-dark(#fff,#1f1d18);--ink:light-dark(#14302a,#efe8d6);--mut:light-dark(#5b5a52,#b7ae98);--rule:light-dark(#ddd3bd,#38342a);--haram:light-dark(#1d5c4b,#2f8a70);--nabawi:light-dark(#8a6427,#c4913f);--ac:var(--haram)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:clip}
+body.nabawi{--ac:var(--nabawi)}
+.k{font-family:'Noto Kufi Arabic','IBM Plex Sans Arabic',sans-serif}
+.wrap{max-width:520px;margin:0 auto;padding:18px 14px 28px}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+#cap{background:var(--bg);padding:2px 0 6px}
+.hd{text-align:center;margin-bottom:14px}
+.hd small{display:block;font-weight:700;color:var(--mut);font-size:16px}
+.hd h1{margin:2px 0 10px;font-size:34px;line-height:1.25;font-weight:800}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dt{background:#14302a;color:#f0dca6;border-radius:14px;padding:8px 6px;line-height:1.4}
+.dt span{display:block;color:#a9c4b9;font-size:13px;font-weight:600}
+.dt b{display:block;font-size:16px}
+.dt i{display:block;font-style:normal;color:#fff;font-size:14px;font-weight:600}
+.bn{position:relative;height:104px;border-radius:18px;overflow:hidden;margin:12px 0;background:#2c2a22}
+.bn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bn i{position:absolute;inset:0;background:linear-gradient(270deg,rgba(10,30,25,.82),rgba(10,30,25,.2) 75%)}
+.bn h2{position:relative;margin:0;height:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 20px;color:#fff;font-size:30px;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.bn h2 span{font:600 14px 'IBM Plex Sans Arabic',sans-serif;background:rgba(0,0,0,.35);padding:4px 10px;border-radius:10px}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--rule);border-radius:14px;margin:12px 0}
+.sw button{min-height:46px;border:0;border-radius:11px;background:transparent;font-weight:700;font-size:16px;cursor:pointer;color:var(--mut)}
+.sw button[aria-selected=true]{background:var(--ac);color:#fff}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.tools button{min-height:46px;border:1.5px solid var(--ac);border-radius:12px;background:transparent;font-weight:700;font-size:13.5px;cursor:pointer;color:var(--ac);padding:2px}
+.tools button[aria-pressed=true]{background:var(--ac);color:#fff}
+</style>
+
+<style>
+.days{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 0 4px;margin-bottom:6px}
+.days button{flex:none;scroll-snap-align:start;min-height:52px;min-width:62px;border:1px solid var(--rule);border-radius:12px;background:var(--card);cursor:pointer;line-height:1.25;padding:4px 8px;position:relative}
+.days button b{display:block;font-size:14px}
+.days button span{display:block;font-size:12px;color:var(--mut)}
+.days button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+.days button[aria-pressed=true] span{color:#e9f1ec}
+.days .td::after{content:"اليوم";position:absolute;top:-7px;inset-inline-start:6px;background:#c0392b;color:#fff;font-size:10px;padding:0 5px;border-radius:6px}
+.rows{display:grid;gap:8px}
+.row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:8px}
+.pr{flex:0 0 76px;align-self:stretch;border-radius:12px;background:var(--ac);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 2px;text-align:center}
+.pr b{font-size:17px;line-height:1.3;white-space:nowrap}
+.pr span{font-size:15px;font-weight:600;white-space:nowrap;opacity:.95}
+.ph{flex:0 0 56px;width:56px;height:56px;border-radius:50%;object-fit:cover;border:2.5px solid var(--ac);background:var(--rule)}
+.tbd{display:flex;align-items:center;justify-content:center;color:var(--ac);border-style:dashed}
+.tx{flex:1;display:flex;flex-direction:column}
+.tx small{font-size:13px;font-weight:600;color:var(--ac)}
+.tx strong{font-size:16px;line-height:1.45}
+.bk{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:4px;font-size:13.5px;color:var(--mut)}
+.bk img{width:24px;height:24px;border-radius:50%;object-fit:cover;border:1.5px solid var(--ac)}
+.bk b{color:var(--ac);font-weight:700}
+.bk em{font-style:normal;white-space:nowrap}
+.tx select{width:100%;min-height:40px;font-size:15px;border:1px solid var(--rule);border-radius:9px;background:var(--bg);padding:4px 6px;margin-top:4px}
+.tx select.bsel{font-size:14px;min-height:36px}
+.note{font-size:13px;color:var(--mut);margin:8px 2px 0}
+.tb{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden;font-size:14px}
+.tb th,.tb td{padding:9px 4px;text-align:center;border-bottom:1px solid var(--rule);white-space:nowrap}
+.tb thead th{background:var(--ac);color:#fff;font-weight:700}
+.tb tbody th{text-align:start;padding-inline-start:10px;font-weight:700}
+.tb tbody th span{display:block;font-size:11.5px;color:var(--mut);font-weight:500}
+.tb tr.cur td,.tb tr.cur th{background:color-mix(in srgb,var(--ac) 14%,transparent)}
+.ft{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);font-size:13px;color:var(--mut)}
+.ft img{height:40px;width:auto;opacity:.3}
+:root[data-theme=dark] .ft img{filter:invert(1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ft img{filter:invert(1)}}
+.exp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.exp button{min-height:46px;border:0;border-radius:12px;background:#14302a;color:#f0dca6;font-weight:700;cursor:pointer}
+.poster{position:fixed;left:-10000px;top:0;width:540px;padding:18px 16px 14px;color-scheme:light;--bg:#ece6d9;--card:#fff;--ink:#14302a;--mut:#5b5a52;--rule:#ddd3bd;background:#ece6d9;color:#14302a}
+.poster .sec{--ac:#1d5c4b;margin-top:12px}.poster .sec.nb{--ac:#8a6427}
+.poster .bn{height:84px;margin:0 0 8px}.poster .bn h2{font-size:26px}
+.poster .rows{gap:6px}.poster .row{padding:6px}.poster .ft{margin-top:10px}
+.pv{display:block;width:100%;min-height:44px;margin-top:10px;border:1.5px dashed var(--ac);border-radius:12px;background:transparent;color:var(--ac);font-weight:700;cursor:pointer}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;z-index:50}
+.ov img{max-width:100%;max-height:78vh;border-radius:10px}
+.ov p{color:#fff;margin:0;font-size:14px;text-align:center}
+.ov button{min-height:44px;padding:0 24px;border:0;border-radius:10px;background:#fff;color:#14302a;font-weight:700}
+</style>
+
+<div id="cap">
+  <header class="hd">
+    <small>الجدول الأسبوعي لأئمة</small>
+    <h1 class="k">الحرمين الشريفين</h1>
+    <div class="dates">
+      <div class="dt"><span>من يوم الأحد</span><b id="d1"></b><i id="g1"></i></div>
+      <div class="dt"><span>إلى يوم السبت</span><b id="d2"></b><i id="g2"></i></div>
+    </div>
+  </header>
+  <section class="next" id="next" data-noexp hidden aria-live="polite"></section>
+<nav class="sw" data-noexp role="tablist" aria-label="اختيار المسجد">
+  <button role="tab" id="t-haram" aria-selected="true">المسجد الحرام</button>
+  <button role="tab" id="t-nabawi" aria-selected="false">المسجد النبوي</button>
+</nav>
+<div class="tools" data-noexp>
+  <button id="v-sch" aria-pressed="true">الجدول</button>
+  <button id="v-tim" aria-pressed="false">المواقيت</button>
+  <button id="b-edit" aria-pressed="false">تعديل</button>
+  <button id="b-new" aria-pressed="false">أسبوع جديد</button>
+</div>
+
+<style>
+.next{display:flex;align-items:center;gap:12px;background:var(--ac);color:#fff;border-radius:18px;padding:12px 14px;margin-bottom:12px}
+.next img{width:62px;height:62px;border-radius:50%;object-fit:cover;border:2.5px solid rgba(255,255,255,.8);flex:none}
+.next .nt{flex:1;display:flex;flex-direction:column;line-height:1.4}
+.next small{font-size:13px;opacity:.9;font-weight:600}
+.next strong{font-size:19px}
+.next span{font-size:14px;font-weight:600}
+.next .cd{flex:none;text-align:center;background:rgba(0,0,0,.18);border-radius:12px;padding:6px 10px;line-height:1.25}
+.next .cd b{display:block;font-size:20px}
+.next .cd i{font-style:normal;font-size:11.5px}
+.panel{background:var(--card);border:1.5px dashed var(--ac);border-radius:16px;padding:12px;margin-bottom:10px}
+.panel h3{margin:0 0 8px;font-size:16px}
+.panel label{display:block;font-size:14px;font-weight:600;margin:6px 0 4px}
+.panel input,.panel select{width:100%;min-height:44px;font-size:16px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);padding:6px 10px}
+.panel .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.panel .acts button{flex:1 1 120px;min-height:44px;border:0;border-radius:10px;background:var(--ac);color:#fff;font-weight:700;cursor:pointer}
+.panel .acts button.sec{background:transparent;color:var(--ac);border:1.5px solid var(--ac)}
+.msg{font-size:13.5px;color:var(--mut);margin:8px 0 0}
+.panel .acts button.del{color:#b3261e;border-color:#b3261e}
+.panel .acts button.danger{background:#b3261e}
+.confirm{margin-top:8px;padding:10px;border-radius:12px;background:color-mix(in srgb,#b3261e 8%,transparent)}
+.msg.err{color:#b3261e}
+.wk{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.wk label{font-size:13px;color:var(--mut);white-space:nowrap}
+.wk select{flex:1;min-height:40px;border:1px solid var(--rule);border-radius:10px;background:var(--card);padding:4px 8px;font-size:14px}
+</style>
+<div class="wk" id="wkbar" data-noexp hidden><label for="wksel">الأسبوع:</label><select id="wksel"></select></div>
+
+<section class="panel" id="p-new" data-noexp hidden>
+  <h3 class="k">إنشاء جدول أسبوع جديد</h3>
+  <label for="n-date">تاريخ يوم الأحد (أول الأسبوع)</label>
+  <input type="date" id="n-date">
+  <p class="msg" id="n-prev"></p>
+  <div class="acts"><button id="n-make">إنشاء الأسبوع</button><button class="sec" id="n-cancel">إلغاء</button></div>
+  <p class="msg">يُنسخ أئمة الأسبوع الحالي إلى الأسبوع الجديد لتعدّلهم، وتُحسب التواريخ والمواقيت تلقائيًا حسب تقويم أم القرى.</p>
+</section>
+
+<section class="panel" id="p-edit" data-noexp hidden>
+  <h3 class="k">وضع التعديل</h3>
+  <p class="msg">اختر لكل صلاة الإمام والاحتياطي من القائمة، فتتغير الصورة واللقب تلقائيًا. ولخطيب الجمعة اختر يوم الجمعة من شريط الأيام. ثم اضغط «حفظ».</p>
+  <div class="acts"><button id="e-save">حفظ التعديلات</button><button class="sec" id="e-cancel">إلغاء</button></div>
+  <p class="msg" id="e-msg"></p>
+  <div class="acts"><button class="sec del" id="e-del">حذف جدول هذا الأسبوع</button></div>
+  <div class="confirm" id="e-conf" hidden><p class="msg err" id="e-conf-t"></p>
+    <div class="acts"><button class="danger" id="e-del-yes">نعم، احذفه</button><button class="sec" id="e-del-no">تراجع</button></div></div>
+</section>
+
+  <div class="bn"><img id="bimg" src="img/makkah3.jpg" alt=""><i></i><h2 class="k"><bdi id="bname">المسجد الحرام</bdi><span id="bday"></span></h2></div>
+  <section id="sch">
+    <div class="days" id="days" aria-label="أيام الأسبوع" data-noexp></div>
+    <div class="rows" id="rows"></div>
+    <p class="note" id="jnote" hidden>يُعلن خطيب الجمعة وإمامها في إعلان مستقل من الرئاسة.</p>
+  </section>
+  <section id="tim" hidden>
+    <table class="tb" id="tbl" aria-label="مواقيت الصلاة لأيام الأسبوع"></table>
+    <p class="note">المواقيت محسوبة بطريقة أم القرى: مكة للمسجد الحرام، والمدينة للمسجد النبوي.</p>
+  </section>
+  <footer class="ft">
+    <span>جُمع من الجدولين المنشورين لأئمة المسجد الحرام والمسجد النبوي</span>
+    <img src="img/sig.png" alt="توقيع أبو سعد الصقوجي">
+  </footer>
+</div>
+
+<div class="exp">
+  <button id="x-both">حفظ الجدول كاملًا (المسجدان)</button>
+  <button id="x-one">حفظ صورة لهذا المسجد</button>
+</div>
+<p class="msg" id="x-msg"></p>
+<div class="poster" id="poster" aria-hidden="true"></div>
+<p class="msg" id="sync"></p>
+<button id="b-preview" class="pv" hidden>معاينة الصفحة كما يراها الجمهور</button>
+</div>
+
+<script type="application/json" id="state">{"weeks":{"2026-12-06":{"start":"2026-12-06","mosques":{"haram":{"imams":["dosari","ghazzawi","humaid","sudais","juhani"],"backups":["juhani","dosari","dosari","turki","turki"],"jumuah":"tbd"},"nabawi":{"imams":["burhaji","thubaiti","maghamsi","ahudhaifi_ali","buayjan"],"backups":["maghamsi","burhaji","thubaiti","buayjan","burhaji"],"jumuah":"tbd"}}}}}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+{
+/* ===== مكتبة الأئمة: المفتاح ← [الاسم، المسجد، اللقب: فضيلة/معالي، الدرجة: أ.د./د./بلا، الصورة] ===== */
+const LIB = {
+  baleelah:['بندر بن عبدالعزيز بليلة','haram','فضيلة','د.','im_baleelah'],
+  khayyat:['أسامة بن عبدالله خياط','haram','فضيلة','أ.د.','im_khayyat'],
+  sudais:['عبدالرحمن بن عبدالعزيز السديس','haram','معالي','أ.د.','im_sudais'],
+  shamsan:['الوليد بن خالد الشمسان','haram','فضيلة','د.','im_shamsan'],
+  muaiqly:['ماهر بن حمد المعيقلي','haram','فضيلة','أ.د.','im_muaiqly'],
+  dosari:['ياسر بن راشد الدوسري','haram','فضيلة','أ.د.','im_dosari'],
+  juhani:['عبدالله بن عواد الجهني','haram','فضيلة','أ.د.','im_juhani'],
+  ghazzawi:['فيصل بن جميل غزاوي','haram','فضيلة','أ.د.','im_ghazzawi'],
+  turki:['بدر بن محمد التركي','haram','فضيلة','','im_turki'],
+  humaid:['صالح بن عبدالله بن حميد','haram','معالي','د.','lib_humaid'],
+  thubaiti:['عبدالباري بن عواض الثبيتي','nabawi','فضيلة','د.','im_thubaiti'],
+  maghamsi:['صالح بن عواد المغامسي','nabawi','فضيلة','','im_maghamsi'],
+  qasim:['عبدالمحسن بن محمد القاسم','nabawi','فضيلة','د.','im_qasim'],
+  burhaji:['محمد بن أحمد برهجي','nabawi','فضيلة','أ.د.','im_burhaji'],
+  budair:['صلاح بن محمد البدير','nabawi','فضيلة','د.','im_budair'],
+  muhanna:['خالد بن سليمان المهنا','nabawi','فضيلة','د.','im_muhanna'],
+  ahudhaifi:['أحمد بن علي الحذيفي','nabawi','فضيلة','د.','im_ahmad_hudhaifi'],
+  qarafi:['عبدالله بن عبدالمحسن القرافي','nabawi','فضيلة','د.','im_qarafi'],
+  ahudhaifi_ali:['علي بن عبدالرحمن الحذيفي','nabawi','فضيلة','د.','lib_ali_hudhaifi'],
+  buayjan:['عبدالله بن عبدالرحمن البعيجان','nabawi','فضيلة','د.','nb_buayjan'],
+  alsheikh:['حسين بن عبدالعزيز آل الشيخ','nabawi','فضيلة','د.','nb_alsheikh']
+};
+/* ===== الأسبوع المضمّن (يُستعمل إن لم توجد بيانات محفوظة) ===== */
+const DEFAULT = { start:'2026-12-06', mosques:{
+  haram:{ imams:['dosari','ghazzawi','humaid','sudais','juhani'], backups:['juhani','dosari','dosari','turki','turki'] },
+  nabawi:{ imams:['burhaji','thubaiti','maghamsi','ahudhaifi_ali','buayjan'], backups:['maghamsi','burhaji','thubaiti','buayjan','burhaji'] } } };
+
+const PR = ['الفجر','الظهر','العصر','المغرب','العشاء'];
+const DN = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const LOC = { haram:{ name:'المسجد الحرام', lat:21.4225, lng:39.8262, banner:'img/makkah3.jpg' },
+              nabawi:{ name:'المسجد النبوي', lat:24.4672, lng:39.6111, banner:'img/madinah3.jpg' } };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ar = s => String(s).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const $ = id => document.getElementById(id);
+const title = k => { const L = LIB[k]; return `${L[2]} الشيخ${L[3]==='أ.د.'?' الأستاذ الدكتور':L[3]==='د.'?' الدكتور':''}`; };
+const shortName = k => { const L = LIB[k], w = L[0].split(' '); return `${L[3] || 'الشيخ'} ${w[0]} ${w[w.length-1]}`; };
+const img = k => `img/${LIB[k][4]}.jpg`;
+
+/* ===== التواريخ ===== */
+const parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d, 12); };
+const key = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
+let HF, HP;
+try { HF = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab', {day:'numeric', month:'long', year:'numeric'}); HP = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab', {day:'numeric', month:'long'}); } catch (e) {}
+const GF = new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-arab', {day:'numeric', month:'long', year:'numeric'});
+const hij = d => HF ? HF.format(d).replace(/\s*هـ$/, '') + 'هـ' : '';
+const hijShort = d => HP ? HP.format(d).replace('الآخرة','').replace('الأولى','').trim() : '';
+const greg = d => GF.format(d).replace(/\s*م$/, '') + 'م';
+
+/* ===== مواقيت أم القرى (حساب فلكي): الفجر ١٨٫٥°، العشاء = المغرب + ٩٠ دقيقة، العصر بالمثل ===== */
+const rad = x => x*Math.PI/180, deg = x => x*180/Math.PI;
+function sun(jd){ const D=jd-2451545.0, g=(357.529+0.98560028*D)%360, q=(280.459+0.98564736*D)%360,
+  L=(q+1.915*Math.sin(rad(g))+0.020*Math.sin(rad(2*g)))%360, e=23.439-0.00000036*D,
+  RA=deg(Math.atan2(Math.cos(rad(e))*Math.sin(rad(L)),Math.cos(rad(L))))/15,
+  eq=q/15-((RA%24)+24)%24; return { dec:deg(Math.asin(Math.sin(rad(e))*Math.sin(rad(L)))), eq: eq - Math.round(eq/24)*24 }; }
+function times(d, loc){
+  const y=d.getFullYear(), m=d.getMonth()+1, day=d.getDate();
+  const A=Math.floor((14-m)/12), Y=y+4800-A, M=m+12*A-3;
+  const jd0=day+Math.floor((153*M+2)/5)+365*Y+Math.floor(Y/4)-Math.floor(Y/100)+Math.floor(Y/400)-32045 - 0.5 - loc.lng/360;
+  const tz=3, s=sun(jd0+0.5), noon=12+tz-loc.lng/15-s.eq;
+  const T=(ang,dir)=>{ const S=sun(jd0+0.5), c=(-Math.sin(rad(ang))-Math.sin(rad(S.dec))*Math.sin(rad(loc.lat)))/(Math.cos(rad(S.dec))*Math.cos(rad(loc.lat)));
+    return noon + dir*deg(Math.acos(Math.max(-1,Math.min(1,c))))/15; };
+  const asrAng = -deg(Math.atan(1/(1+Math.tan(rad(Math.abs(loc.lat-s.dec))))));
+  const fajr=T(18.5,-1), dhuhr=noon, asr=T(asrAng,1), mag=T(0.833,1), isha=mag+1.5;
+  return [fajr,dhuhr,asr,mag,isha].map((h,i)=>{ let mins=Math.round(h*60); const H=Math.floor(mins/60)%24, Mi=mins%60;
+    const h12 = H>12 ? H-12 : H; return [`${h12}:${String(Mi).padStart(2,'0')}`, i===0 ? 'ص' : 'م']; });
+}
+
+/* ===== الحالة والحفظ ===== */
+let weeks = {}, cur = null, art = null, editor = false, draft = null;
+const now = new Date(); const todayKey = key(now);
+let ui = { m:'haram', view:'sch', day:0, edit:false, add:false };
+let STATE = {}; try { STATE = JSON.parse($('state').textContent); } catch (e) {}
+weeks = (STATE && STATE.weeks) || {};
+try { const s = JSON.parse(localStorage.getItem('hrm3') || '{}'); if (s.m) ui.m = s.m; } catch (e) {}
+if (!Object.keys(weeks).length) weeks[DEFAULT.start] = JSON.parse(JSON.stringify(DEFAULT));
+const latest = () => Object.keys(weeks).sort().pop();
+cur = latest();
+const local = () => { try { localStorage.setItem('hrm3', JSON.stringify({ m: ui.m })); } catch (e) {} };
+
+function clean(W){ for (const m of ['haram','nabawi']) for (const f of ['imams','backups']) { const a = W.mosques[m][f]; for (let i=0;i<5;i++) if (!(a[i] in LIB) && a[i] !== 'tbd') a[i] = 'tbd'; } for (const m of ['haram','nabawi']) { const j = W.mosques[m].jumuah; if (!(j in LIB)) W.mosques[m].jumuah = 'tbd'; } return W; }
+function week(){ return clean(draft || weeks[cur]); }
+function days(){ const s = parse(week().start); return [...Array(7)].map((_,i)=>addDays(s,i)); }
+function pickDay(){ const i = days().findIndex(d => key(d) === todayKey); ui.day = i >= 0 ? i : 0; }
+pickDay();
+
+function opts(mosque, sel, withTbd){
+  const ks = Object.keys(LIB).filter(k => LIB[k][1] === mosque);
+  return (withTbd ? `<option value="tbd"${sel==='tbd'?' selected':''}>يُعلن لاحقًا</option>` : '') +
+    ks.map(k => `<option value="${k}"${k===sel?' selected':''}>${esc(LIB[k][0])}</option>`).join('');
+}
+
+function render(){
+  const W = week(), M = W.mosques[ui.m], L = LOC[ui.m], D = days();
+  document.body.classList.toggle('nabawi', ui.m === 'nabawi');
+  $('t-haram').setAttribute('aria-selected', ui.m==='haram'); $('t-nabawi').setAttribute('aria-selected', ui.m==='nabawi');
+  $('v-sch').setAttribute('aria-pressed', ui.view==='sch'); $('v-tim').setAttribute('aria-pressed', ui.view==='tim');
+  $('b-edit').setAttribute('aria-pressed', ui.edit); $('b-new').setAttribute('aria-pressed', ui.add);
+  $('p-edit').hidden = !ui.edit; $('p-new').hidden = !ui.add;
+  $('sch').hidden = ui.view!=='sch'; $('tim').hidden = ui.view!=='tim';
+  $('d1').textContent = hij(D[0]); $('g1').textContent = greg(D[0]);
+  $('d2').textContent = hij(D[6]); $('g2').textContent = greg(D[6]);
+  $('bimg').src = L.banner; $('bname').textContent = L.name;
+  $('bday').textContent = ui.view==='sch' ? `${DN[ui.day]} ${hijShort(D[ui.day])}` : 'الأسبوع كاملًا';
+
+  const ks = Object.keys(weeks).sort().reverse();
+  $('wkbar').hidden = ks.length < 2;
+  $('wksel').innerHTML = ks.map(k => `<option value="${k}"${k===cur?' selected':''}>${esc(DN[0]+' '+hij(parse(k)))}</option>`).join('');
+
+  $('days').innerHTML = D.map((d,i) => `<button data-i="${i}" aria-pressed="${i===ui.day}" class="${key(d)===todayKey?'td':''}"><b>${DN[i]}</b><span>${esc(hijShort(d))}</span></button>`).join('');
+  const T = times(D[ui.day], L), fri = ui.day === 5;
+  $('jnote').hidden = !fri;
+  $('rows').innerHTML = !ui.edit ? rowsHTML(ui.m, ui.day) : PR.map((p,k) => {
+    const ik = M.imams[k], bk = M.backups[k], jum = fri && k===1;
+    const head = `<div class="pr"><b class="k">${jum?'الجمعة':p}</b><span>${ar(T[k][0])} ${T[k][1]}</span></div>`;
+    if (jum) { const j = M.jumuah || 'tbd'; return `<article class="row">${head}
+      ${j==='tbd'?'<div class="ph tbd">؟</div>':`<img class="ph" src="${img(j)}" alt="">`}
+      <div class="tx"><label class="note" for="s-j" style="margin:0">خطيب الجمعة وإمامها</label><select id="s-j" data-f="jumuah">${opts(ui.m, j, true)}</select></div></article>`; }
+    return `<article class="row">${head}
+      ${ik==='tbd'?'<div class="ph tbd">؟</div>':`<img class="ph" src="${img(ik)}" alt="">`}
+      <div class="tx"><label class="note" for="s-i-${k}" style="margin:0">الإمام</label><select id="s-i-${k}" data-k="${k}" data-f="imams">${opts(ui.m, ik, true)}</select>
+      <label class="note" for="s-b-${k}" style="margin:2px 0 0">الاحتياطي</label><select class="bsel" id="s-b-${k}" data-k="${k}" data-f="backups">${opts(ui.m, bk, true)}</select></div></article>`;
+  }).join('');
+
+  $('tbl').innerHTML = '<thead><tr><th>اليوم</th>' + PR.map(p=>`<th>${p}</th>`).join('') + '</tr></thead><tbody>' +
+    D.map((d,i) => `<tr class="${key(d)===todayKey?'cur':''}"><th>${DN[i]}<span>${esc(hijShort(d))}</span></th>` +
+      times(d, L).map(t => `<td>${ar(t[0])}</td>`).join('') + '</tr>').join('') + '</tbody>';
+
+  if (ui.add && !$('n-date').value) { const n = addDays(parse(latest()), 7); $('n-date').value = key(n); preview(); }
+}
+
+function rowsHTML(m, di){ const M = week().mosques[m], T = times(days()[di], LOC[m]), fri = di === 5;
+  return PR.map((p,k) => { const ik = M.imams[k], bk = M.backups[k], jum = fri && k===1;
+    const head = `<div class="pr"><b class="k">${jum?'الجمعة':p}</b><span>${ar(T[k][0])} ${T[k][1]}</span></div>`;
+    if (jum) { const j = M.jumuah; if (j && j !== 'tbd') return `<article class="row">${head}<img class="ph" src="${img(j)}" alt="${esc(LIB[j][0])}"><div class="tx"><small>خطيب الجمعة · ${esc(title(j))}</small><strong class="k">${esc(LIB[j][0])}</strong></div></article>`;
+      return `<article class="row">${head}<div class="ph tbd">؟</div><div class="tx"><small>خطيب الجمعة وإمامها</small><strong class="k">يُعلن لاحقًا</strong></div></article>`; }
+    if (ik==='tbd') return `<article class="row">${head}<div class="ph tbd">؟</div><div class="tx"><small>الإمام</small><strong class="k">يُعلن لاحقًا</strong></div></article>`;
+    return `<article class="row">${head}<img class="ph" src="${img(ik)}" alt=""><div class="tx"><small>${esc(title(ik))}</small><strong class="k">${esc(LIB[ik][0])}</strong>
+      ${bk==='tbd'?'':`<div class="bk"><img src="${img(bk)}" alt=""><b>الاحتياطي:</b> <em>${esc(shortName(bk))}</em></div>`}</div></article>`; }).join(''); }
+function posterHTML(){ const D = days(), di = ui.day;
+  const sec = m => `<section class="sec ${m==='nabawi'?'nb':''}"><div class="bn"><img src="${LOC[m].banner}" alt=""><i></i><h2 class="k"><bdi>${LOC[m].name}</bdi><span>${DN[di]} ${esc(hijShort(D[di]))}</span></h2></div><div class="rows">${rowsHTML(m, di)}</div></section>`;
+  return `<header class="hd"><small>الجدول الأسبوعي لأئمة</small><h1 class="k">الحرمين الشريفين</h1><div class="dates">
+    <div class="dt"><span>من يوم الأحد</span><b>${esc(hij(D[0]))}</b><i>${esc(greg(D[0]))}</i></div>
+    <div class="dt"><span>إلى يوم السبت</span><b>${esc(hij(D[6]))}</b><i>${esc(greg(D[6]))}</i></div></div></header>
+    ${sec('haram')}${sec('nabawi')}
+    <footer class="ft"><span>جُمع من الجدولين المنشورين لأئمة المسجد الحرام والمسجد النبوي</span><img src="img/sig.png" alt=""></footer>`; }
+
+/* ===== أحداث ===== */
+const on = (id, f) => $(id).addEventListener('click', f);
+on('t-haram', () => { ui.m='haram'; local(); render(); });
+on('t-nabawi', () => { ui.m='nabawi'; local(); render(); });
+on('v-sch', () => { ui.view='sch'; render(); });
+on('v-tim', () => { ui.view='tim'; render(); });
+on('b-edit', () => { ui.edit = !ui.edit; ui.add = false; draft = ui.edit ? JSON.parse(JSON.stringify(weeks[cur])) : null; ui.view='sch'; $('e-msg').textContent=''; render(); });
+on('b-new', () => { ui.add = !ui.add; ui.edit = false; draft = null; render(); });
+on('e-cancel', () => { ui.edit=false; draft=null; $('e-conf').hidden = true; render(); });
+on('e-del', () => { if (Object.keys(weeks).length < 2) { $('e-msg').className='msg err'; $('e-msg').textContent='لا يمكن حذف الجدول الوحيد. أنشئ أسبوعًا آخر أولًا.'; return; }
+  $('e-conf-t').textContent = `سيُحذف جدول الأسبوع الذي يبدأ الأحد ${hij(parse(cur))} نهائيًا، ولا يمكن التراجع.`; $('e-conf').hidden = false; });
+on('e-del-no', () => { $('e-conf').hidden = true; });
+on('e-del-yes', async () => { const k = cur, keep = weeks[k]; $('e-conf').hidden = true;
+  delete weeks[k]; const ok = await persist();
+  if (!ok) { weeks[k] = keep; $('e-msg').className='msg err'; $('e-msg').textContent='تعذّر الحذف؛ لم يتغير شيء.'; return; }
+  draft=null; ui.edit=false; cur = latest(); pickDay(); render(); $('sync').textContent = 'حُذف جدول الأسبوع.'; });
+on('n-cancel', () => { ui.add=false; render(); });
+$('days').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ui.day = +b.dataset.i; render(); });
+$('rows').addEventListener('change', e => { const s = e.target.closest('select'); if (!s || !draft) return;
+  if (s.dataset.f === 'jumuah') draft.mosques[ui.m].jumuah = s.value; else draft.mosques[ui.m][s.dataset.f][+s.dataset.k] = s.value; render(); });
+$('wksel').addEventListener('change', e => { cur = e.target.value; draft=null; ui.edit=false; pickDay(); render(); });
+
+function preview(){ const v = $('n-date').value, el = $('n-prev'); el.className='msg'; if (!v) { el.textContent=''; return; }
+  const d = parse(v); if (d.getDay() !== 0) { el.className='msg err'; el.textContent='التاريخ المختار ليس يوم أحد. اختر يوم الأحد الذي يبدأ به الأسبوع.'; return; }
+  el.textContent = `من الأحد ${hij(d)} (${greg(d)}) إلى السبت ${hij(addDays(d,6))} (${greg(addDays(d,6))})`; }
+$('n-date').addEventListener('input', preview);
+on('n-make', async () => { const v = $('n-date').value; if (!v || parse(v).getDay() !== 0) { preview(); return; }
+  if (weeks[v]) { cur = v; } else { const base = JSON.parse(JSON.stringify(weeks[latest()])); base.start = v; for (const m of ['haram','nabawi']) base.mosques[m].jumuah = 'tbd'; weeks[v] = base; cur = v; }
+  ui.add=false; ui.edit=true; draft = JSON.parse(JSON.stringify(weeks[cur])); pickDay(); render();
+  $('e-msg').textContent = 'أُنشئ الأسبوع. عدّل الأئمة ثم اضغط «حفظ التعديلات».'; });
+on('e-save', async () => { weeks[cur] = draft; $('sync').textContent = 'يجري الحفظ والنشر…'; const ok = await persist();
+  if (ok) { draft=null; ui.edit=false; $('sync').textContent = 'حُفظ الجدول ونُشر لكل من يفتح الرابط.'; render(); }
+  else { $('sync').textContent = 'تعذّر الحفظ. لم يُنشر شيء؛ أعد المحاولة.'; } });
+
+async function persist(){ if (!art) return false;
+  try { const src = await (await fetch('index.html', { cache: 'no-store' })).text();
+    const a = '<script type="application/json" id="state">', i = src.indexOf(a), j = src.indexOf('</' + 'script>', i);
+    if (i < 0 || j < 0) return false;
+    const json = JSON.stringify({ weeks }).replace(/</g, '\\u003c');
+    await art.publish(src.slice(0, i + a.length) + json + src.slice(j)); return true;
+  } catch (e) { return false; } }
+
+/* ===== التصدير صورةً ===== */
+async function shot(el){ const hide = el.querySelectorAll('[data-noexp]');
+  hide.forEach(x => x.style.display='none');
+  try { await Promise.all([...el.querySelectorAll('img')].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+    const c = await html2canvas(el, { scale: 3, backgroundColor: getComputedStyle(el).backgroundColor, useCORS: true });
+    return await new Promise(r => c.toBlob(r, 'image/png')); }
+  finally { hide.forEach(x => x.style.display=''); } }
+async function give(blob, name){
+  const dl = window.claude && claude.use ? await claude.use('downloads').catch(() => null) : null;
+  if (dl) { try { await dl.save({ filename: name, data: blob }); return true; } catch (e) {} }
+  try { const f = new File([blob], name, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: 'جدول أئمة الحرمين الشريفين' }); return true; } }
+  catch (e) { if (e && e.name === 'AbortError') return false; }
+  const u = URL.createObjectURL(blob), ov = document.createElement('div'); ov.className='ov';
+  ov.innerHTML = `<img src="${u}" alt="صورة الجدول"><p>اضغط على الصورة مطوّلًا ثم اختر «حفظ الصورة».</p><button type="button">إغلاق</button>`;
+  ov.querySelector('button').onclick = () => { ov.remove(); URL.revokeObjectURL(u); }; document.body.appendChild(ov); return false; }
+/* ===== عدّاد المشاهدات والتحميلات (GoatCounter) — يعمل على GitHub فقط ===== */
+const GC = '';
+const onGH = location.hostname.endsWith('github.io');
+if (GC && onGH) { const sc = document.createElement('script'); sc.async = true; sc.src = 'https://gc.zgo.at/count.js'; sc.dataset.goatcounter = `https://${GC}.goatcounter.com/count`; document.head.appendChild(sc); }
+const track = (path, t) => { try { if (GC && onGH && window.goatcounter && goatcounter.count) goatcounter.count({ path, title: t, event: true }); } catch (e) {} };
+async function exportM(m){ const keep = ui.m, kv = ui.edit; ui.m = m; ui.edit=false; render(); await new Promise(r => setTimeout(r, 300));
+  const b = await shot($('cap')); ui.m = keep; ui.edit = kv; render(); return b; }
+const ready = () => { if (typeof html2canvas === 'undefined') { $('x-msg').textContent='تعذّر تحميل أداة التصوير. تحقق من الاتصال ثم أعد المحاولة.'; return false; } return true; };
+on('x-one', async () => { if (!ready()) return; $('x-msg').textContent='يجري تجهيز الصورة…';
+  try { const b = await exportM(ui.m); track(ui.m==='haram'?'تحميل-المسجد-الحرام':'تحميل-المسجد-النبوي', 'تحميل صورة مسجد'); await give(b, `جدول_${ui.m==='haram'?'المسجد_الحرام':'المسجد_النبوي'}_${week().start}.png`); $('x-msg').textContent=''; }
+  catch (e) { $('x-msg').textContent='تعذّر تجهيز الصورة.'; } });
+on('x-both', async () => { if (!ready()) return; $('x-msg').textContent='يجري تجهيز الجدول كاملًا…';
+  const p = $('poster'); p.innerHTML = posterHTML();
+  try { const b = await shot(p); track('تحميل-الجدول-كاملا', 'تحميل الجدول كاملًا'); await give(b, `جدول_أئمة_الحرمين_${week().start}.png`); $('x-msg').textContent=''; }
+  catch (e) { $('x-msg').textContent='تعذّر تجهيز الصورة.'; }
+  finally { p.innerHTML=''; } });
+
+render();
+const cd = document.querySelector('.days [aria-pressed=true]'); if (cd) cd.scrollIntoView({ block:'nearest', inline:'center' });
+
+/* ===== الصلاة القادمة ===== */
+function nextCard(){ const el = $('next'); const D = days(), ti = D.findIndex(d => key(d) === key(new Date()));
+  if (ti < 0) { el.hidden = true; return; }
+  const n = new Date(), mins = n.getHours()*60 + n.getMinutes(), W = week(), M = W.mosques[ui.m];
+  const toMin = (t, k) => { let [h, m] = t[0].split(':').map(Number); if (k > 0 && h < 12) h += 12; return h*60 + m; };
+  let di = ti, T = times(D[ti], LOC[ui.m]), k = T.findIndex((t, i) => toMin(t, i) > mins), left;
+  if (k < 0) { if (ti >= 6) { el.hidden = true; return; } di = ti + 1; T = times(D[di], LOC[ui.m]); k = 0; left = 24*60 - mins + toMin(T[0], 0); }
+  else left = toMin(T[k], k) - mins;
+  const jum = di === 5 && k === 1, who = jum ? M.jumuah : M.imams[k];
+  const name = who && who !== 'tbd' ? LIB[who][0] : 'يُعلن لاحقًا';
+  const h = Math.floor(left / 60), m = left % 60;
+  el.innerHTML = `${who && who !== 'tbd' ? `<img src="${img(who)}" alt="">` : ''}<div class="nt"><small>الصلاة القادمة${di !== ti ? ' (غدًا)' : ''} · ${esc(LOC[ui.m].name)}</small>
+    <strong class="k">${jum ? 'الجمعة' : PR[k]} · ${ar(T[k][0])} ${T[k][1]}</strong><span>${esc(name)}</span></div>
+    <div class="cd"><b>${ar(h)}:${ar(String(m).padStart(2,'0'))}</b><i>ساعة:دقيقة</i></div>`;
+  el.hidden = false; }
+const _render = render; render = function(){ _render(); nextCard(); };
+render(); setInterval(nextCard, 30000);
+
+/* ===== الصلاحيات: المحرر يرى أدوات التعديل، والمشاهد يرى الواجهة فقط ===== */
+function viewerMode(){ $('b-edit').hidden = true; $('b-new').hidden = true; document.querySelector('.tools').style.gridTemplateColumns = '1fr 1fr'; ui.edit = false; ui.add = false; draft = null; render(); }
+viewerMode();
+function editorMode(){ $('b-edit').hidden = false; $('b-new').hidden = false; document.querySelector('.tools').style.gridTemplateColumns = ''; render(); }
+let previewing = false;
+on('b-preview', () => { previewing = !previewing;
+  if (previewing) { viewerMode(); $('b-preview').textContent = 'العودة إلى وضع التعديل'; window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  else { editorMode(); $('b-preview').textContent = 'معاينة الصفحة كما يراها الجمهور'; } });
+(async () => {
+  if (location.hash === '#view' || !window.claude || !claude.use) return;
+  art = await claude.use('artifact').catch(() => null); if (!art) return;
+  const user = await claude.use('user').catch(() => null);
+  let ok = null; try { ok = user ? await user.canEdit() : null; } catch (e) {}
+  if (ok === false) return;
+  editor = true; editorMode(); $('b-preview').hidden = false;
+})();
+}
+</script>
+</body>
+</html>
