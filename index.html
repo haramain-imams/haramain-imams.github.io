@@ -302,7 +302,8 @@ function times(d, loc){
 
 /* ===== الحالة والحفظ ===== */
 let weeks = {}, cur = null, art = null, editor = false, draft = null;
-const now = new Date(); const todayKey = key(now);
+let SKEW = 0; const RT = () => new Date(Date.now() + SKEW + (180 + new Date().getTimezoneOffset()) * 60000);
+const now = RT(); let todayKey = key(now);
 let ui = { m:'haram', view:'sch', day:0, edit:false, add:false };
 let STATE = {}; try { STATE = JSON.parse($('state').textContent); } catch (e) {}
 weeks = (STATE && STATE.weeks) || {};
@@ -460,9 +461,9 @@ render();
 const cd = document.querySelector('.days [aria-pressed=true]'); if (cd) cd.scrollIntoView({ block:'nearest', inline:'center' });
 
 /* ===== الصلاة القادمة ===== */
-function nextCard(){ const el = $('next'); const D = days(), ti = D.findIndex(d => key(d) === key(new Date()));
+function nextCard(){ const el = $('next'); const D = days(), ti = D.findIndex(d => key(d) === key(RT()));
   if (ti < 0) { el.hidden = true; return; }
-  const n = new Date(), mins = n.getHours()*60 + n.getMinutes(), W = week(), M = W.mosques[ui.m];
+  const n = RT(), mins = n.getHours()*60 + n.getMinutes(), W = week(), M = W.mosques[ui.m];
   const toMin = (t, k) => { let [h, m] = t[0].split(':').map(Number); if (k > 0 && h < 12) h += 12; return h*60 + m; };
   let di = ti, T = times(D[ti], LOC[ui.m]), k = T.findIndex((t, i) => toMin(t, i) > mins), left;
   if (k < 0) { if (ti >= 6) { el.hidden = true; return; } di = ti + 1; T = times(D[di], LOC[ui.m]); k = 0; left = 24*60 - mins + toMin(T[0], 0); }
@@ -477,12 +478,16 @@ function nextCard(){ const el = $('next'); const D = days(), ti = D.findIndex(d 
   el.hidden = false; tick(); }
 let nxT = 0;
 function tick(){ const el = $('next'); if (el.hidden || !nxT) return;
-  const s = Math.ceil((nxT - Date.now()) / 1000); if (s <= 0) { nextCard(); return; }
+  const s = Math.ceil((nxT - RT().getTime()) / 1000); if (s <= 0) { nextCard(); return; }
   const q = u => el.querySelector(`[data-u=${u}]`); if (!q('s')) return;
   q('h').textContent = ar(Math.floor(s / 3600)); q('m').textContent = ar(String(Math.floor(s % 3600 / 60)).padStart(2, '0')); q('s').textContent = ar(String(s % 60).padStart(2, '0'));
   const soon = s < 900; el.classList.toggle('soon', soon); el.querySelector('.alert').hidden = !soon; }
 const _render = render; render = function(){ _render(); nextCard(); };
 render(); setInterval(nextCard, 30000); setInterval(tick, 1000);
+/* ===== تصحيح ساعة الجوال من وقت الخادم، والحساب دائمًا بتوقيت مكة ===== */
+(async () => { try { const t0 = Date.now(), r = await fetch(location.href.split('#')[0], { method: 'HEAD', cache: 'no-store' }), t1 = Date.now();
+  const d = Date.parse(r.headers.get('date') || ''); if (!d) return; const sk = d + 500 - (t0 + t1) / 2;
+  if (Math.abs(sk) > 3000) { SKEW = sk; todayKey = key(RT()); nextCard(); } } catch (e) {} })();
 track('مشاهدة');
 
 /* ===== الصلاحيات: المحرر يرى أدوات التعديل، والمشاهد يرى الواجهة فقط ===== */
