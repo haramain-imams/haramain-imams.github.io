@@ -420,7 +420,7 @@ async function give(blob, name){
   ov.innerHTML = `<img src="${u}" alt="صورة الجدول"><p>اضغط على الصورة مطوّلًا ثم اختر «حفظ الصورة».</p><button type="button">إغلاق</button>`;
   ov.querySelector('button').onclick = () => { ov.remove(); URL.revokeObjectURL(u); }; document.body.appendChild(ov); return false; }
 /* ===== عدّاد المشاهدات والتحميلات: يسجّل في جدول Google Sheets عبر Apps Script — يعمل على github.io فقط ===== */
-const LOG = '';
+const LOG = 'https://script.google.com/macros/s/AKfycbxDgYbvT5Uf-KsB0ha8KxaSJY-mtHLeD4oyxtydF25QosYCrRlA3uw8E8epR9RikRDVhQ/exec';
 const onGH = location.hostname.endsWith('github.io');
 let VID = ''; try { VID = localStorage.getItem('hrm-vid') || ''; if (!VID) { VID = Math.random().toString(36).slice(2, 10); localStorage.setItem('hrm-vid', VID); } } catch (e) {}
 const track = (ev, m) => { if (!LOG || !onGH) return; try {
