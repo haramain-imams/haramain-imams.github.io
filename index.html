@@ -454,7 +454,7 @@ function nextCard(){ const el = $('next'); const D = days(), ti = D.findIndex(d 
   const h = Math.floor(left / 60), m = left % 60;
   el.innerHTML = `${who && who !== 'tbd' ? `<img src="${img(who)}" alt="">` : ''}<div class="nt"><small>الصلاة القادمة${di !== ti ? ' (غدًا)' : ''} · ${esc(LOC[ui.m].name)}</small>
     <strong class="k">${jum ? 'الجمعة' : PR[k]} · ${ar(T[k][0])} ${T[k][1]}</strong><span>${esc(name)}</span></div>
-    <div class="cd"><b>${ar(h)}:${ar(String(m).padStart(2,'0'))}</b><i>ساعة:دقيقة</i></div>`;
+    <div class="cd"><b>${h ? ar(h) + ' س ' : ''}${ar(m)} د</b><i>متبقٍ</i></div>`;
   el.hidden = false; }
 const _render = render; render = function(){ _render(); nextCard(); };
 render(); setInterval(nextCard, 30000);
