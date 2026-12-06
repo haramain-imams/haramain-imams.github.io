@@ -450,7 +450,7 @@ function nextCard(){ const el = $('next'); const D = days(), ti = D.findIndex(d 
   if (k < 0) { if (ti >= 6) { el.hidden = true; return; } di = ti + 1; T = times(D[di], LOC[ui.m]); k = 0; left = 24*60 - mins + toMin(T[0], 0); }
   else left = toMin(T[k], k) - mins;
   const jum = di === 5 && k === 1, who = jum ? M.jumuah : M.imams[k];
-  const name = who && who !== 'tbd' ? LIB[who][0] : 'يُعلن لاحقًا';
+  const name = who && who !== 'tbd' ? `${LIB[who][3] || 'الشيخ'} ${LIB[who][0]}` : 'يُعلن لاحقًا';
   const h = Math.floor(left / 60), m = left % 60;
   el.innerHTML = `${who && who !== 'tbd' ? `<img src="${img(who)}" alt="">` : ''}<div class="nt"><small>الصلاة القادمة${di !== ti ? ' (غدًا)' : ''} · ${esc(LOC[ui.m].name)}</small>
     <strong class="k">${jum ? 'الجمعة' : PR[k]} · ${ar(T[k][0])} ${T[k][1]}</strong><span>${esc(name)}</span></div>
