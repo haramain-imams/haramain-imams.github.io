@@ -2,4 +2,4 @@
 
 الجدول الأسبوعي لأئمة المسجد الحرام والمسجد النبوي.
 
-الرابط: https://adam1408.github.io/haramain/
+الرابط: https://haramain-imams.github.io
