@@ -4,6 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>جدول أئمة الحرمين الشريفين</title>
+<meta name="description" content="أئمة كل صلاة في المسجد الحرام والمسجد النبوي طوال الأسبوع، مع الصور والمواقيت والصلاة القادمة.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أئمة الحرمين">
+<meta property="og:title" content="الجدول الأسبوعي لأئمة الحرمين الشريفين">
+<meta property="og:description" content="أئمة كل صلاة في المسجد الحرام والمسجد النبوي، مع الصور والمواقيت والصلاة القادمة. يُحدَّث كل أسبوع.">
+<meta property="og:url" content="https://haramain-imams.github.io/">
+<meta property="og:image" content="https://haramain-imams.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14302a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="أئمة الحرمين">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <style>
 /* VOICE: formal, calm, reverent — the weekly notice board of the two holy mosques.
@@ -403,20 +419,22 @@ async function give(blob, name){
   const u = URL.createObjectURL(blob), ov = document.createElement('div'); ov.className='ov';
   ov.innerHTML = `<img src="${u}" alt="صورة الجدول"><p>اضغط على الصورة مطوّلًا ثم اختر «حفظ الصورة».</p><button type="button">إغلاق</button>`;
   ov.querySelector('button').onclick = () => { ov.remove(); URL.revokeObjectURL(u); }; document.body.appendChild(ov); return false; }
-/* ===== عدّاد المشاهدات والتحميلات (GoatCounter) — يعمل على GitHub فقط ===== */
-const GC = '';
+/* ===== عدّاد المشاهدات والتحميلات: يسجّل في جدول Google Sheets عبر Apps Script — يعمل على github.io فقط ===== */
+const LOG = '';
 const onGH = location.hostname.endsWith('github.io');
-if (GC && onGH) { const sc = document.createElement('script'); sc.async = true; sc.src = 'https://gc.zgo.at/count.js'; sc.dataset.goatcounter = `https://${GC}.goatcounter.com/count`; document.head.appendChild(sc); }
-const track = (path, t) => { try { if (GC && onGH && window.goatcounter && goatcounter.count) goatcounter.count({ path, title: t, event: true }); } catch (e) {} };
+let VID = ''; try { VID = localStorage.getItem('hrm-vid') || ''; if (!VID) { VID = Math.random().toString(36).slice(2, 10); localStorage.setItem('hrm-vid', VID); } } catch (e) {}
+const track = (ev, m) => { if (!LOG || !onGH) return; try {
+  const q = new URLSearchParams({ e: ev, m: m || '', v: VID, w: cur || '', d: /iPhone|iPad/.test(navigator.userAgent) ? 'iOS' : /Android/.test(navigator.userAgent) ? 'Android' : 'أخرى', r: document.referrer ? new URL(document.referrer).hostname : '' });
+  fetch(LOG + '?' + q, { method: 'GET', mode: 'no-cors', keepalive: true }).catch(() => {}); } catch (e) {} };
 async function exportM(m){ const keep = ui.m, kv = ui.edit; ui.m = m; ui.edit=false; render(); await new Promise(r => setTimeout(r, 300));
   const b = await shot($('cap')); ui.m = keep; ui.edit = kv; render(); return b; }
 const ready = () => { if (typeof html2canvas === 'undefined') { $('x-msg').textContent='تعذّر تحميل أداة التصوير. تحقق من الاتصال ثم أعد المحاولة.'; return false; } return true; };
 on('x-one', async () => { if (!ready()) return; $('x-msg').textContent='يجري تجهيز الصورة…';
-  try { const b = await exportM(ui.m); track(ui.m==='haram'?'تحميل-المسجد-الحرام':'تحميل-المسجد-النبوي', 'تحميل صورة مسجد'); await give(b, `جدول_${ui.m==='haram'?'المسجد_الحرام':'المسجد_النبوي'}_${week().start}.png`); $('x-msg').textContent=''; }
+  try { const b = await exportM(ui.m); track('تحميل صورة مسجد', LOC[ui.m].name); await give(b, `جدول_${ui.m==='haram'?'المسجد_الحرام':'المسجد_النبوي'}_${week().start}.png`); $('x-msg').textContent=''; }
   catch (e) { $('x-msg').textContent='تعذّر تجهيز الصورة.'; } });
 on('x-both', async () => { if (!ready()) return; $('x-msg').textContent='يجري تجهيز الجدول كاملًا…';
   const p = $('poster'); p.innerHTML = posterHTML();
-  try { const b = await shot(p); track('تحميل-الجدول-كاملا', 'تحميل الجدول كاملًا'); await give(b, `جدول_أئمة_الحرمين_${week().start}.png`); $('x-msg').textContent=''; }
+  try { const b = await shot(p); track('تحميل الجدول كاملًا'); await give(b, `جدول_أئمة_الحرمين_${week().start}.png`); $('x-msg').textContent=''; }
   catch (e) { $('x-msg').textContent='تعذّر تجهيز الصورة.'; }
   finally { p.innerHTML=''; } });
 
@@ -440,6 +458,7 @@ function nextCard(){ const el = $('next'); const D = days(), ti = D.findIndex(d 
   el.hidden = false; }
 const _render = render; render = function(){ _render(); nextCard(); };
 render(); setInterval(nextCard, 30000);
+track('مشاهدة');
 
 /* ===== الصلاحيات: المحرر يرى أدوات التعديل، والمشاهد يرى الواجهة فقط ===== */
 function viewerMode(){ $('b-edit').hidden = true; $('b-new').hidden = true; document.querySelector('.tools').style.gridTemplateColumns = '1fr 1fr'; ui.edit = false; ui.add = false; draft = null; render(); }
