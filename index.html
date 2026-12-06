@@ -32,6 +32,12 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 [data-exponly]{display:none}
+.next{position:relative;flex-wrap:wrap}
+.next .cd5{position:absolute;top:8px;left:10px;display:flex;gap:2px;direction:ltr}
+.next .cd5 div{background:rgba(0,0,0,.22);border-radius:6px;padding:2px 3px;text-align:center;line-height:1.1;min-width:27px}
+.next .cd5 b{display:block;font-size:13px}.next .cd5 span{display:block;font-size:8.5px;font-weight:600}
+.next.soon .cd5 div{background:#c9822b}
+.next .alert{position:absolute;top:46px;left:10px;width:87px;font-size:10.5px;font-weight:700;background:#c9822b;border-radius:6px;padding:2px 0;text-align:center;line-height:1.3}
 .hero{position:relative;border-radius:18px;overflow:hidden;margin:12px 0;padding:12px;background:#2c2a22}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero>i{position:absolute;inset:0;background:rgba(10,30,25,.45)}
@@ -463,13 +469,20 @@ function nextCard(){ const el = $('next'); const D = days(), ti = D.findIndex(d 
   else left = toMin(T[k], k) - mins;
   const jum = di === 5 && k === 1, who = jum ? M.jumuah : M.imams[k];
   const name = who && who !== 'tbd' ? `${LIB[who][3] || 'الشيخ'} ${LIB[who][0]}` : 'يُعلن لاحقًا';
-  const h = Math.floor(left / 60), m = left % 60;
+  const tg = new Date(D[di]), hm = T[k][0].split(':').map(Number); tg.setHours(k > 0 && hm[0] < 12 ? hm[0] + 12 : hm[0], hm[1], 0, 0); nxT = tg.getTime();
   el.innerHTML = `${who && who !== 'tbd' ? `<img src="${img(who)}" alt="">` : ''}<div class="nt"><small>الصلاة القادمة${di !== ti ? ' (غدًا)' : ''}</small>
     <strong class="k">${jum ? 'الجمعة' : PR[k]} · ${ar(T[k][0])} ${T[k][1]}</strong><span>${esc(name)}</span></div>
-    <div class="cd"><b>${h ? ar(h) + ' س ' : ''}${ar(m)} د</b><i>متبقٍ</i></div>`;
-  el.hidden = false; }
+    <div class="cd5" aria-hidden="true"><div><b data-u="h"></b><span>ساعة</span></div><div><b data-u="m"></b><span>دقيقة</span></div><div><b data-u="s"></b><span>ثانية</span></div></div>
+    <div class="alert" hidden>اقترب أذان ${jum ? 'الجمعة' : PR[k]}</div>`;
+  el.hidden = false; tick(); }
+let nxT = 0;
+function tick(){ const el = $('next'); if (el.hidden || !nxT) return;
+  const s = Math.ceil((nxT - Date.now()) / 1000); if (s <= 0) { nextCard(); return; }
+  const q = u => el.querySelector(`[data-u=${u}]`); if (!q('s')) return;
+  q('h').textContent = ar(Math.floor(s / 3600)); q('m').textContent = ar(String(Math.floor(s % 3600 / 60)).padStart(2, '0')); q('s').textContent = ar(String(s % 60).padStart(2, '0'));
+  const soon = s < 900; el.classList.toggle('soon', soon); el.querySelector('.alert').hidden = !soon; }
 const _render = render; render = function(){ _render(); nextCard(); };
-render(); setInterval(nextCard, 30000);
+render(); setInterval(nextCard, 30000); setInterval(tick, 1000);
 track('مشاهدة');
 
 /* ===== الصلاحيات: المحرر يرى أدوات التعديل، والمشاهد يرى الواجهة فقط ===== */
