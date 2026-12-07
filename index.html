@@ -390,7 +390,7 @@ function render(){
 function rowsHTML(m, di){ const M = week().mosques[m], T = times(days()[di], LOC[m]), fri = di === 5;
   return PR.map((p,k) => { const ik = M.imams[k], bk = M.backups[k], jum = fri && k===1;
     const head = `<div class="pr"><b class="k">${jum?'الجمعة':p}</b><span>${ar(T[k][0])} ${T[k][1]}</span></div>`;
-    if (jum) { const j = M.jumuah; if (j && j !== 'tbd') return `<article class="row">${head}<img class="ph" src="${img(j)}" alt="${esc(LIB[j][0])}"><div class="tx"><small>خطيب الجمعة · ${esc(title(j))}</small><strong class="k">${esc(LIB[j][0])}</strong></div></article>`;
+    if (jum) { const j = M.jumuah; if (j && j !== 'tbd') return `<article class="row">${head}<img class="ph" src="${img(j)}" alt="${esc(LIB[j][0])}"><div class="tx"><small>خطيب الجمعة: ${esc(title(j))}</small><strong class="k">${esc(LIB[j][0])}</strong></div></article>`;
       return `<article class="row">${head}<div class="ph tbd">؟</div><div class="tx"><small>خطيب الجمعة وإمامها</small><strong class="k">يُعلن لاحقًا</strong></div></article>`; }
     if (ik==='tbd') return `<article class="row">${head}<div class="ph tbd">؟</div><div class="tx"><small>الإمام</small><strong class="k">يُعلن لاحقًا</strong></div></article>`;
     return `<article class="row">${head}<img class="ph" src="${img(ik)}" alt=""><div class="tx"><small>${esc(title(ik))}</small><strong class="k">${esc(LIB[ik][0])}</strong>
@@ -399,7 +399,7 @@ const noY = (t, u) => t.replace(new RegExp('\\s*[٠-٩0-9]+' + u + '$'), '');
 function posterHTML(ms){ const D = days(), F = D[5];
   const sec = m => `<section class="sec ${m==='nabawi'?'nb':''}"><div class="bn"><img src="${LOC[m].banner}" alt=""><i></i><h2 class="k"><bdi>${LOC[m].name}</bdi></h2></div><div class="rows">${rowsHTML(m, 0)}</div></section>`;
   const fri = `<section class="fri"><h3 class="k">صلاة الجمعة، ${esc(hij(F))}</h3>${ms.map(m => { const j = week().mosques[m].jumuah, T = times(F, LOC[m])[1], ok = j && j !== 'tbd';
-    return `<div class="fr ${m==='nabawi'?'nb':''}"><div class="tag">${LOC[m].name}<span>${ar(T[0])} ${T[1]}</span></div>${ok ? `<img class="ph" src="${img(j)}" alt="">` : ''}<div class="tx"><small>${ok ? 'خطيب الجمعة · ' + esc(title(j)) : 'خطيب الجمعة وإمامها'}</small><strong class="k">${ok ? esc(LIB[j][0]) : 'يُعلن لاحقًا'}</strong></div></div>`; }).join('')}</section>`;
+    return `<div class="fr ${m==='nabawi'?'nb':''}"><div class="tag">${LOC[m].name}<span>${ar(T[0])} ${T[1]}</span></div>${ok ? `<img class="ph" src="${img(j)}" alt="">` : ''}<div class="tx"><small>${ok ? 'خطيب الجمعة: ' + esc(title(j)) : 'خطيب الجمعة وإمامها'}</small><strong class="k">${ok ? esc(LIB[j][0]) : 'يُعلن لاحقًا'}</strong></div></div>`; }).join('')}</section>`;
   return `<header class="hd hd1"><h1 class="k">الجدول الأسبوعي لأئمة الحرمين الشريفين</h1><div class="dr"><div><span>بداية الأسبوع</span><b>${esc(noY(hij(D[0]), 'هـ'))}</b><i>الأحد ${esc(noY(greg(D[0]), 'م'))}</i></div><div class="sep"></div><div><span>نهاية الأسبوع</span><b>${esc(hij(D[6]))}</b><i>السبت ${esc(noY(greg(D[6]), 'م'))}</i></div></div></header>
     ${ms.map(sec).join('')}${fri}
     <footer class="ft"><span>جُمع من الجدولين المنشورين لأئمة المسجد الحرام والمسجد النبوي</span><img src="img/sig.png" alt=""></footer>`; }
@@ -502,7 +502,7 @@ function nextCard(){ const el = $('next'); const D = days(), ti = D.findIndex(d 
   const name = who && who !== 'tbd' ? `${LIB[who][3] || 'الشيخ'} ${LIB[who][0]}` : 'يُعلن لاحقًا';
   const tg = new Date(D[di]), hm = T[k][0].split(':').map(Number); tg.setHours(k > 0 && hm[0] < 12 ? hm[0] + 12 : hm[0], hm[1], 0, 0); nxT = tg.getTime();
   el.innerHTML = `${who && who !== 'tbd' ? `<img src="${img(who)}" alt="">` : ''}<div class="nt"><small>الصلاة القادمة${di !== ti ? ' (غدًا)' : ''}</small>
-    <strong class="k">${jum ? 'الجمعة' : PR[k]} · ${ar(T[k][0])} ${T[k][1]}</strong><span>${esc(name)}</span></div>
+    <strong class="k">${jum ? 'الجمعة' : PR[k]}: ${ar(T[k][0])} ${T[k][1]}</strong><span>${esc(name)}</span></div>
     <div class="cd5" aria-hidden="true"><div><b data-u="h"></b><span>ساعة</span></div><div><b data-u="m"></b><span>دقيقة</span></div><div><b data-u="s"></b><span>ثانية</span></div></div>
     <div class="alert" hidden>اقترب أذان ${jum ? 'الجمعة' : PR[k]}</div>`;
   el.hidden = false; tick(); }
