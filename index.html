@@ -459,6 +459,8 @@ async function shot(el){ const hide = el.querySelectorAll('[data-noexp]'), only 
 async function give(blob, name){
   const dl = window.claude && claude.use ? await claude.use('downloads').catch(() => null) : null;
   if (dl) { try { await dl.save({ filename: name, data: blob }); return true; } catch (e) {} }
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); return true; }
   try { const f = new File([blob], name, { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: 'جدول أئمة الحرمين الشريفين' }); return true; } }
   catch (e) { if (e && e.name === 'AbortError') return false; }
