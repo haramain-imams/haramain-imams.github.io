@@ -32,6 +32,18 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 [data-exponly]{display:none}
+.stale{background:#c9822b;color:#fff;border-radius:10px;padding:8px 10px;font-size:13.5px;font-weight:600;margin:10px 0 0;text-align:center}
+.hd1 h1{font-size:clamp(16px,4.7vw,21px);margin:0 0 8px;text-wrap:balance}
+.dr{display:flex;align-items:stretch;justify-content:center;gap:14px;line-height:1.4}
+.dr span,.dr i{display:block;color:var(--mut);font-size:12px;font-style:normal}.dr b{display:block;font-size:15px}
+.dr .sep{width:2px;background:#c9a24d;border-radius:2px}
+#v-sch,#v-tim{display:none!important}
+.hero .sw{margin-bottom:0!important}.hero .tools{margin-top:8px!important}
+.tl{display:block;width:100%;margin:12px 0 0;border:0;background:none;font-size:14px;color:var(--ac);font-weight:700;text-decoration:underline;cursor:pointer}
+.exp{grid-template-columns:1fr!important}
+.exp .xch{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.exp .xch[hidden]{display:none}
+.exp .xch button{background:var(--card);color:var(--ink);border:1.5px solid #14302a}
 .ph:not(.tbd){border:0!important;border-radius:0!important;width:60px;height:60px;flex-basis:60px;-webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 47%,#000 80%,transparent 100%);mask-image:radial-gradient(ellipse 72% 72% at 50% 47%,#000 80%,transparent 100%)}
 .exporting .ph:not(.tbd),.exporting .next img{-webkit-mask-image:none;mask-image:none;border-radius:12px!important}
 .bk img{border:0!important;border-radius:5px!important}
@@ -142,14 +154,11 @@ button,select,input{font:inherit;color:inherit}
 </style>
 
 <div id="cap">
-  <header class="hd">
-    <small>الجدول الأسبوعي لأئمة</small>
-    <h1 class="k">الحرمين الشريفين</h1>
-    <div class="dates">
-      <div class="dt"><span>من يوم الأحد</span><b id="d1"></b><i id="g1"></i></div>
-      <div class="dt"><span>إلى يوم السبت</span><b id="d2"></b><i id="g2"></i></div>
-    </div>
+  <header class="hd hd1">
+    <h1 class="k">الجدول الأسبوعي لأئمة الحرمين الشريفين</h1>
+    <div class="dr"><div><span>بداية الأسبوع</span><b id="d1"></b><i id="g1"></i></div><div class="sep"></div><div><span>نهاية الأسبوع</span><b id="d2"></b><i id="g2"></i></div></div>
   </header>
+<div class="stale" id="stale" data-noexp hidden role="status">لم يُنشر جدول الأسبوع الجديد بعد، وهذا جدول الأسبوع الماضي.</div>
 <div class="hero" data-noexp><img id="himg" src="img/makkah3.jpg" alt=""><i></i>
 <nav class="sw" data-noexp role="tablist" aria-label="اختيار المسجد">
   <button role="tab" id="t-haram" aria-selected="true">المسجد الحرام</button>
@@ -216,10 +225,12 @@ button,select,input{font:inherit;color:inherit}
     <div class="days" id="days" aria-label="أيام الأسبوع" data-noexp></div>
     <div class="rows" id="rows"></div>
     <p class="note" id="jnote" hidden></p>
+    <button class="tl" id="go-tim" type="button" hidden>مواقيت الصلاة للأسبوع كاملًا</button>
   </section>
   <section id="tim" hidden>
     <table class="tb" id="tbl" aria-label="مواقيت الصلاة لأيام الأسبوع"></table>
     <p class="note">المواقيت محسوبة بطريقة أم القرى: مكة للمسجد الحرام، والمدينة للمسجد النبوي.</p>
+    <button class="tl" id="go-sch" type="button">العودة إلى جدول الأئمة</button>
   </section>
   <footer class="ft">
     <span>جُمع من الجدولين المنشورين لأئمة المسجد الحرام والمسجد النبوي</span>
@@ -228,8 +239,8 @@ button,select,input{font:inherit;color:inherit}
 </div>
 
 <div class="exp">
-  <button id="x-both">جدول الحرمين</button>
-  <button id="x-one">جدول المسجد الحرام</button>
+  <button id="x-save" type="button">حفظ الجدول</button>
+  <div class="xch" id="x-ch" hidden><button id="x-both">جدول الحرمين</button><button id="x-one">جدول المسجد الحرام</button></div>
 </div>
 <p class="msg" id="x-msg"></p>
 <div class="poster" id="poster" aria-hidden="true"></div>
@@ -344,8 +355,10 @@ function render(){
   $('b-edit').setAttribute('aria-pressed', ui.edit); $('b-new').setAttribute('aria-pressed', ui.add);
   $('p-edit').hidden = !ui.edit; $('p-new').hidden = !ui.add;
   $('sch').hidden = ui.view!=='sch'; $('tim').hidden = ui.view!=='tim';
-  $('d1').textContent = hij(D[0]); $('g1').textContent = greg(D[0]);
-  $('d2').textContent = hij(D[6]); $('g2').textContent = greg(D[6]);
+  const noY = (t, u) => t.replace(new RegExp('\\s*[٠-٩0-9]+' + u + '$'), '');
+  $('d1').textContent = noY(hij(D[0]), 'هـ'); $('g1').textContent = 'الأحد ' + noY(greg(D[0]), 'م');
+  $('d2').textContent = hij(D[6]); $('g2').textContent = 'السبت ' + noY(greg(D[6]), 'م');
+  $('stale').hidden = !(cur === latest() && key(addDays(parse(latest()), 6)) < todayKey);
   $('bimg').src = L.banner; $('himg').src = L.banner; $('x-one').textContent = 'جدول ' + L.name; $('bname').textContent = L.name;
   $('bday').textContent = ui.view==='sch' ? `${DN[ui.day]} ${hijShort(D[ui.day])}` : 'الأسبوع كاملًا';
 
@@ -399,6 +412,9 @@ on('t-haram', () => { ui.m='haram'; local(); render(); });
 on('t-nabawi', () => { ui.m='nabawi'; local(); render(); });
 on('v-sch', () => { ui.view='sch'; render(); });
 on('v-tim', () => { ui.view='tim'; render(); });
+on('go-tim', () => { ui.view='tim'; render(); });
+on('go-sch', () => { ui.view='sch'; render(); });
+on('x-save', () => { $('x-ch').hidden = !$('x-ch').hidden; });
 on('b-edit', () => { ui.edit = !ui.edit; ui.add = false; draft = ui.edit ? JSON.parse(JSON.stringify(weeks[cur])) : null; ui.view='sch'; $('e-msg').textContent=''; render(); });
 on('b-new', () => { ui.add = !ui.add; ui.edit = false; draft = null; render(); });
 on('e-cancel', () => { ui.edit=false; draft=null; $('e-conf').hidden = true; render(); });
@@ -505,9 +521,9 @@ render(); setInterval(nextCard, 30000); setInterval(tick, 1000);
 track('مشاهدة');
 
 /* ===== الصلاحيات: المحرر يرى أدوات التعديل، والمشاهد يرى الواجهة فقط ===== */
-function viewerMode(){ $('b-edit').hidden = true; $('b-new').hidden = true; document.querySelector('.tools').style.gridTemplateColumns = '1fr 1fr'; ui.edit = false; ui.add = false; draft = null; render(); }
+function viewerMode(){ $('b-edit').hidden = true; $('b-new').hidden = true; document.querySelector('.tools').style.display = 'none'; ui.edit = false; ui.add = false; draft = null; render(); }
 viewerMode();
-function editorMode(){ $('b-edit').hidden = false; $('b-new').hidden = false; document.querySelector('.tools').style.gridTemplateColumns = ''; render(); }
+function editorMode(){ $('b-edit').hidden = false; $('b-new').hidden = false; const tl = document.querySelector('.tools'); tl.style.display = ''; tl.style.gridTemplateColumns = '1fr 1fr'; render(); }
 let previewing = false;
 on('b-preview', () => { previewing = !previewing;
   if (previewing) { viewerMode(); $('b-preview').textContent = 'العودة إلى وضع التعديل'; window.scrollTo({ top: 0, behavior: 'smooth' }); }
