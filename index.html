@@ -36,6 +36,10 @@
 .hd.hd1 h1{font-size:clamp(16px,4.7vw,21px);margin:0 0 8px;text-wrap:balance}
 .dr{display:flex;align-items:stretch;justify-content:center;gap:14px;line-height:1.4}
 .dr span,.dr i{display:block;color:var(--mut);font-size:12px;font-style:normal}.dr b{display:block;font-size:15px}
+.dr.dr2{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);align-items:center;gap:8px;max-width:360px;margin:0 auto;text-align:center}
+.dr2 em{display:inline-block;font-style:normal;background:#1d5c4b;color:#fff;border-radius:12px;font-size:12px;font-weight:600;padding:1px 11px;margin-bottom:3px}.dr2 em.nb{background:#8a6427}
+.dr2 .arw{width:30px;height:30px;border-radius:50%;border:1.5px solid #c9a24d;display:flex;align-items:center;justify-content:center;color:#8a6427;font-size:16px;line-height:1}
+.yr{text-align:center;font-size:12.5px;color:#8a6427;font-weight:600;margin-top:6px}
 .dr .sep{width:2px;background:#c9a24d;border-radius:2px}
 #v-sch,#v-tim{display:none!important}
 .hero .sw{margin-bottom:0!important}.hero .tools{margin-top:8px!important}
@@ -60,6 +64,7 @@
 .next .cd5 div{background:rgba(0,0,0,.22);border-radius:6px;padding:2px 3px;text-align:center;line-height:1.1;min-width:27px}
 .next .cd5 b{display:block;font-size:13px}.next .cd5 span{display:block;font-size:8.5px;font-weight:600}
 .next.soon .cd5 div{background:#c9822b}
+.next.soon .nt>span{padding-left:94px}.next .nt strong{white-space:nowrap}@media (max-width:359px){.next.soon .nt strong{font-size:15px}}
 .next .alert{position:absolute;top:46px;left:10px;width:87px;font-size:10.5px;font-weight:700;background:#c9822b;border-radius:6px;padding:2px 0;text-align:center;line-height:1.3}
 .hero{position:relative;border-radius:18px;overflow:hidden;margin:12px 0;padding:12px;background:#2c2a22}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -156,7 +161,7 @@ button,select,input{font:inherit;color:inherit}
 <div id="cap">
   <header class="hd hd1">
     <h1 class="k">الجدول الأسبوعي لأئمة الحرمين الشريفين</h1>
-    <div class="dr"><div><span>بداية الأسبوع</span><b id="d1"></b><i id="g1"></i></div><div class="sep"></div><div><span>نهاية الأسبوع</span><b id="d2"></b><i id="g2"></i></div></div>
+    <div class="dr dr2"><div><em>الأحد</em><b id="d1"></b><i id="g1"></i></div><div class="arw" aria-hidden="true">&larr;</div><div><em class="nb">السبت</em><b id="d2"></b><i id="g2"></i></div></div><div class="yr" id="yr"></div>
   </header>
 <div class="stale" id="stale" data-noexp hidden role="status">لم يُنشر جدول الأسبوع الجديد بعد، وهذا جدول الأسبوع الماضي.</div>
 <div class="hero" data-noexp><img id="himg" src="img/makkah3.jpg" alt=""><i></i>
@@ -355,8 +360,8 @@ function render(){
   $('b-edit').setAttribute('aria-pressed', ui.edit); $('b-new').setAttribute('aria-pressed', ui.add);
   $('p-edit').hidden = !ui.edit; $('p-new').hidden = !ui.add;
   $('sch').hidden = ui.view!=='sch'; $('tim').hidden = ui.view!=='tim';
-  $('d1').textContent = noY(hij(D[0]), 'هـ'); $('g1').textContent = 'الأحد ' + noY(greg(D[0]), 'م');
-  $('d2').textContent = hij(D[6]); $('g2').textContent = 'السبت ' + noY(greg(D[6]), 'م');
+  $('d1').textContent = noY(hij(D[0]), 'هـ'); $('g1').textContent = noY(greg(D[0]), 'م');
+  $('d2').textContent = noY(hij(D[6]), 'هـ'); $('g2').textContent = noY(greg(D[6]), 'م'); $('yr').textContent = yrs(D);
   $('stale').hidden = !(cur === latest() && key(addDays(parse(latest()), 6)) < todayKey);
   $('bimg').src = L.banner; $('himg').src = L.banner; $('x-one').textContent = 'جدول ' + L.name; $('bname').textContent = L.name;
   $('bday').textContent = ui.view==='sch' ? `${DN[ui.day]} ${hijShort(D[ui.day])}` : 'الأسبوع كاملًا';
@@ -395,12 +400,15 @@ function rowsHTML(m, di){ const M = week().mosques[m], T = times(days()[di], LOC
     if (ik==='tbd') return `<article class="row">${head}<div class="ph tbd">؟</div><div class="tx"><small>الإمام</small><strong class="k">يُعلن لاحقًا</strong></div></article>`;
     return `<article class="row">${head}<img class="ph" src="${img(ik)}" alt=""><div class="tx"><small>${esc(title(ik))}</small><strong class="k">${esc(LIB[ik][0])}</strong>
       ${bk==='tbd'?'':`<div class="bk"><img src="${img(bk)}" alt=""><b>الاحتياطي:</b> <em>${esc(shortName(bk))}</em></div>`}</div></article>`; }).join(''); }
+const yrOf = (t, u) => (t.match(new RegExp('([٠-٩0-9]+)\\s*' + u + '$')) || [,''])[1];
+const yrs = D => { const h0 = yrOf(hij(D[0]), 'هـ'), h1 = yrOf(hij(D[6]), 'هـ'), g0 = yrOf(greg(D[0]), 'م'), g1 = yrOf(greg(D[6]), 'م');
+  return (h0 === h1 ? h1 : h0 + ' – ' + h1) + 'هـ / ' + (g0 === g1 ? g1 : g0 + ' – ' + g1) + 'م'; };
 const noY = (t, u) => t.replace(new RegExp('\\s*[،,]?\\s*[٠-٩0-9]+\\s*' + u + '$'), '');
 function posterHTML(ms){ const D = days(), F = D[5];
   const sec = m => `<section class="sec ${m==='nabawi'?'nb':''}"><div class="bn"><img src="${LOC[m].banner}" alt=""><i></i><h2 class="k"><bdi>${LOC[m].name}</bdi></h2></div><div class="rows">${rowsHTML(m, 0)}</div></section>`;
   const fri = `<section class="fri"><h3 class="k">صلاة الجمعة، ${esc(hij(F))}</h3>${ms.map(m => { const j = week().mosques[m].jumuah, T = times(F, LOC[m])[1], ok = j && j !== 'tbd';
     return `<div class="fr ${m==='nabawi'?'nb':''}"><div class="tag">${LOC[m].name}<span>${ar(T[0])} ${T[1]}</span></div>${ok ? `<img class="ph" src="${img(j)}" alt="">` : ''}<div class="tx"><small>${ok ? 'خطيب الجمعة: ' + esc(title(j)) : 'خطيب الجمعة وإمامها'}</small><strong class="k">${ok ? esc(LIB[j][0]) : 'يُعلن لاحقًا'}</strong></div></div>`; }).join('')}</section>`;
-  return `<header class="hd hd1"><h1 class="k">الجدول الأسبوعي لأئمة الحرمين الشريفين</h1><div class="dr"><div><span>بداية الأسبوع</span><b>${esc(noY(hij(D[0]), 'هـ'))}</b><i>الأحد ${esc(noY(greg(D[0]), 'م'))}</i></div><div class="sep"></div><div><span>نهاية الأسبوع</span><b>${esc(hij(D[6]))}</b><i>السبت ${esc(noY(greg(D[6]), 'م'))}</i></div></div></header>
+  return `<header class="hd hd1"><h1 class="k">الجدول الأسبوعي لأئمة الحرمين الشريفين</h1><div class="dr dr2"><div><em>الأحد</em><b>${esc(noY(hij(D[0]), 'هـ'))}</b><i>${esc(noY(greg(D[0]), 'م'))}</i></div><div class="arw">&larr;</div><div><em class="nb">السبت</em><b>${esc(noY(hij(D[6]), 'هـ'))}</b><i>${esc(noY(greg(D[6]), 'م'))}</i></div></div><div class="yr">${esc(yrs(D))}</div></header>
     ${ms.map(sec).join('')}${fri}
     <footer class="ft"><span>جُمع من الجدولين المنشورين لأئمة المسجد الحرام والمسجد النبوي</span><img src="img/sig.png" alt=""></footer>`; }
 
