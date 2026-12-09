@@ -377,7 +377,7 @@ function render(){
   $('d1').textContent = noY(hij(D[0]), 'هـ'); $('g1').textContent = noY(greg(D[0]), 'م');
   $('d2').textContent = noY(hij(D[6]), 'هـ'); $('g2').textContent = noY(greg(D[6]), 'م'); $('yr').textContent = yrs(D);
   $('stale').hidden = !(cur === latest() && key(addDays(parse(latest()), 6)) < todayKey);
-  $('x-fri').hidden = !['haram','nabawi'].every(m => { const j = week().mosques[m].jumuah; return j && j !== 'tbd'; });
+  $('x-fri').hidden = !friOK();
   $('bimg').src = L.banner; $('himg').src = L.banner; $('x-one').textContent = 'جدول ' + L.name; $('bname').textContent = L.name;
   $('bday').textContent = ui.view==='sch' ? `${DN[ui.day]} ${hijShort(D[ui.day])}` : 'الأسبوع كاملًا';
 
@@ -445,6 +445,7 @@ const yrOf = (t, u) => (t.match(new RegExp('([٠-٩0-9]+)\\s*' + u + '$')) || [,
 const yrs = D => { const h0 = yrOf(hij(D[0]), 'هـ'), h1 = yrOf(hij(D[6]), 'هـ'), g0 = yrOf(greg(D[0]), 'م'), g1 = yrOf(greg(D[6]), 'م');
   return (h0 === h1 ? h1 : h0 + ' – ' + h1) + 'هـ / ' + (g0 === g1 ? g1 : g0 + ' – ' + g1) + 'م'; };
 const noY = (t, u) => t.replace(new RegExp('\\s*[،,]?\\s*[٠-٩0-9]+\\s*' + u + '$'), '');
+const friOK = () => { const F = days()[5]; return ['haram','nabawi'].every(m => { const j = week().mosques[m].jumuah; return j && j !== 'tbd'; }) && RT() < new Date(F.getFullYear(), F.getMonth(), F.getDate(), 13, 0); };
 function fridayHTML(){ const F = days()[5], ok = x => x && x !== 'tbd';
   const col = m => { const M = week().mosques[m], T = times(F, LOC[m])[1];
     const per = (k, lab, cls) => `<span class="lab">${lab}</span>${ok(k) ? `<img class="ph ${cls}" src="${img(k)}" alt=""><small>${esc(title(k))}</small><b class="n">${esc(LIB[k][0])}</b>` : `<div class="ph tbd ${cls}">؟</div><b class="n">يُعلن لاحقًا</b>`}`;
@@ -468,7 +469,7 @@ on('v-sch', () => { ui.view='sch'; render(); });
 on('v-tim', () => { ui.view='tim'; render(); });
 on('go-tim', () => { ui.view='tim'; render(); });
 on('go-sch', () => { ui.view='sch'; render(); });
-on('x-save', () => { $('x-ch').hidden = !$('x-ch').hidden; });
+on('x-save', () => { $('x-fri').hidden = !friOK(); $('x-ch').hidden = !$('x-ch').hidden; });
 on('b-edit', () => { ui.edit = !ui.edit; ui.add = false; draft = ui.edit ? JSON.parse(JSON.stringify(weeks[cur])) : null; ui.view='sch'; $('e-msg').textContent=''; render(); });
 on('b-new', () => { ui.add = !ui.add; ui.edit = false; draft = null; render(); });
 on('e-cancel', () => { ui.edit=false; draft=null; $('e-conf').hidden = true; render(); });
