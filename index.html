@@ -46,7 +46,13 @@
 .tl{display:block;width:100%;margin:12px 0 0;border:0;background:none;font-size:14px;color:var(--ac);font-weight:700;text-decoration:underline;cursor:pointer}
 .exp{grid-template-columns:1fr!important}
 .exp .xch{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.exp .xch[hidden]{display:none}
+.exp .xch[hidden]{display:none}.exp .xch #x-fri{grid-column:1/-1}.exp .xch #x-fri[hidden]{display:none}
+.poster .fh h1{font-size:24px;margin:0 0 4px}.poster .fd{text-align:center;color:var(--mut);font-size:15px;margin:0 0 10px}
+.poster .fcols{display:grid;grid-template-columns:1fr 1fr;gap:10px}.poster .col{--ac:#a8761a;background:#fff;border-radius:16px;overflow:hidden;text-align:center;padding-bottom:12px}.poster .col.nb{--ac:#127358}
+.poster .col .bn{height:64px;margin:0 0 8px;border-radius:0}.poster .col .bn h2{font-size:19px;justify-content:center;flex-direction:column;gap:2px;padding:0 8px}.poster .col .bn h2 span{font-size:12px}
+.poster .col .lab{display:inline-block;font-size:12px;color:#fff;background:var(--ac);border-radius:8px;padding:1px 9px;margin-bottom:4px}
+.poster .col .ph{display:block;margin:0 auto 4px;border-radius:16px;-webkit-mask-image:none;mask-image:none;object-fit:cover}.poster .col .k1{width:120px;height:120px}.poster .col .k2{width:92px;height:92px}
+.poster .col .ph.tbd{display:flex;align-items:center;justify-content:center}.poster .col small{display:block;font-size:12.5px;color:var(--ac)}.poster .col b.n{display:block;font-size:17px;line-height:1.35;padding:0 6px}.poster .col hr{border:0;border-top:1px dashed var(--rule);margin:10px 12px}
 .exp .xch button{background:var(--card);color:var(--ink);border:1.5px solid #14302a}
 .ph:not(.tbd){border:0!important;border-radius:0!important;width:60px;height:60px;flex-basis:60px;-webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 47%,#000 80%,transparent 100%);mask-image:radial-gradient(ellipse 72% 72% at 50% 47%,#000 80%,transparent 100%)}
 .exporting .ph:not(.tbd),.exporting .next img{-webkit-mask-image:none;mask-image:none;border-radius:12px!important}
@@ -251,7 +257,7 @@ button,select,input{font:inherit;color:inherit}
 
 <div class="exp">
   <button id="x-save" type="button">حفظ الجدول</button>
-  <div class="xch" id="x-ch" hidden><button id="x-both">جدول الحرمين</button><button id="x-one">جدول المسجد الحرام</button></div>
+  <div class="xch" id="x-ch" hidden><button id="x-both">جدول الحرمين</button><button id="x-one">جدول المسجد الحرام</button><button id="x-fri" hidden>جدول الجمعة</button></div>
 </div>
 <p class="msg" id="x-msg"></p>
 <div class="poster" id="poster" aria-hidden="true"></div>
@@ -271,20 +277,20 @@ const LIB = {
   shamsan:['الوليد بن خالد الشمسان','haram','فضيلة','د.','im_shamsan'],
   muaiqly:['ماهر بن حمد المعيقلي','haram','فضيلة','أ.د.','im_muaiqly'],
   dosari:['ياسر بن راشد الدوسري','haram','فضيلة','أ.د.','im_dosari'],
-  juhani:['عبدالله بن عواد الجهني','haram','فضيلة','أ.د.','im_juhani'],
+  juhani:['عبدالله بن عواد الجهني','haram','فضيلة','أ.د.','up_juhani'],
   ghazzawi:['فيصل بن جميل غزاوي','haram','فضيلة','أ.د.','im_ghazzawi'],
   turki:['بدر بن محمد التركي','haram','فضيلة','','im_turki'],
-  humaid:['صالح بن عبدالله بن حميد','haram','معالي','د.','lib_humaid'],
+  humaid:['صالح بن عبدالله بن حميد','haram','معالي','د.','up_humaid'],
   thubaiti:['عبدالباري بن عواض الثبيتي','nabawi','فضيلة','د.','up_thubaiti'],
   maghamsi:['صالح بن عواد المغامسي','nabawi','فضيلة','','im_maghamsi'],
   qasim:['عبدالمحسن بن محمد القاسم','nabawi','فضيلة','د.','im_qasim'],
   burhaji:['محمد بن أحمد برهجي','nabawi','فضيلة','أ.د.','im_burhaji'],
   budair:['صلاح بن محمد البدير','nabawi','فضيلة','د.','up_budair'],
   muhanna:['خالد بن سليمان المهنا','nabawi','فضيلة','د.','up_muhanna'],
-  ahudhaifi:['أحمد بن علي الحذيفي','nabawi','فضيلة','د.','im_ahmad_hudhaifi'],
+  ahudhaifi:['أحمد بن علي الحذيفي','nabawi','فضيلة','د.','up_ahudhaifi'],
   qarafi:['عبدالله بن عبدالمحسن القرافي','nabawi','فضيلة','د.','im_qarafi'],
   ahudhaifi_ali:['علي بن عبدالرحمن الحذيفي','nabawi','فضيلة','د.','lib_ali_hudhaifi'],
-  buayjan:['عبدالله بن عبدالرحمن البعيجان','nabawi','فضيلة','د.','nb_buayjan'],
+  buayjan:['عبدالله بن عبدالرحمن البعيجان','nabawi','فضيلة','د.','up_buayjan'],
   alsheikh:['حسين بن عبدالعزيز آل الشيخ','nabawi','فضيلة','د.','nb_alsheikh']
 };
 /* ===== الأسبوع المضمّن (يُستعمل إن لم توجد بيانات محفوظة) ===== */
@@ -371,6 +377,7 @@ function render(){
   $('d1').textContent = noY(hij(D[0]), 'هـ'); $('g1').textContent = noY(greg(D[0]), 'م');
   $('d2').textContent = noY(hij(D[6]), 'هـ'); $('g2').textContent = noY(greg(D[6]), 'م'); $('yr').textContent = yrs(D);
   $('stale').hidden = !(cur === latest() && key(addDays(parse(latest()), 6)) < todayKey);
+  $('x-fri').hidden = !['haram','nabawi'].every(m => { const j = week().mosques[m].jumuah; return j && j !== 'tbd'; });
   $('bimg').src = L.banner; $('himg').src = L.banner; $('x-one').textContent = 'جدول ' + L.name; $('bname').textContent = L.name;
   $('bday').textContent = ui.view==='sch' ? `${DN[ui.day]} ${hijShort(D[ui.day])}` : 'الأسبوع كاملًا';
 
@@ -438,6 +445,13 @@ const yrOf = (t, u) => (t.match(new RegExp('([٠-٩0-9]+)\\s*' + u + '$')) || [,
 const yrs = D => { const h0 = yrOf(hij(D[0]), 'هـ'), h1 = yrOf(hij(D[6]), 'هـ'), g0 = yrOf(greg(D[0]), 'م'), g1 = yrOf(greg(D[6]), 'م');
   return (h0 === h1 ? h1 : h0 + ' – ' + h1) + 'هـ / ' + (g0 === g1 ? g1 : g0 + ' – ' + g1) + 'م'; };
 const noY = (t, u) => t.replace(new RegExp('\\s*[،,]?\\s*[٠-٩0-9]+\\s*' + u + '$'), '');
+function fridayHTML(){ const F = days()[5], ok = x => x && x !== 'tbd';
+  const col = m => { const M = week().mosques[m], T = times(F, LOC[m])[1];
+    const per = (k, lab, cls) => `<span class="lab">${lab}</span>${ok(k) ? `<img class="ph ${cls}" src="${img(k)}" alt=""><small>${esc(title(k))}</small><b class="n">${esc(LIB[k][0])}</b>` : `<div class="ph tbd ${cls}">؟</div><b class="n">يُعلن لاحقًا</b>`}`;
+    return `<div class="col ${m==='nabawi'?'nb':''}"><div class="bn"><img src="${LOC[m].banner}" alt=""><i></i><h2 class="k"><bdi>${LOC[m].name}</bdi><span>${ar(T[0])} ${T[1]}</span></h2></div>${per(M.jumuah, 'الخطيب', 'k1')}${ok(M.jumuahB) ? '<hr>' + per(M.jumuahB, 'الاحتياطي', 'k2') : ''}</div>`; };
+  return `<header class="hd hd1 fh"><h1 class="k">خَطِيبَا الجُمُعَةِ فِي الحَرَمَيْنِ الشَّرِيفَيْنِ</h1><div class="fd">الجمعة ${esc(hij(F))}، ${esc(greg(F))}</div></header>
+    <div class="fcols">${col('haram')}${col('nabawi')}</div>
+    <footer class="ft"><span>جُمع من الجدولين المنشورين لأئمة المسجد الحرام والمسجد النبوي</span><img src="img/sig.png" alt=""></footer>`; }
 function posterHTML(ms){ const D = days(), F = D[5];
   const sec = m => `<section class="sec ${m==='nabawi'?'nb':''}"><div class="bn"><img src="${LOC[m].banner}" alt=""><i></i><h2 class="k"><bdi>${LOC[m].name}</bdi></h2></div><div class="rows">${rowsHTML(m, 0, true)}</div>${ovList(m)}</section>`;
   const fri = `<section class="fri"><h3 class="k">صلاة الجمعة، ${esc(hij(F))}</h3>${ms.map(m => { const j = week().mosques[m].jumuah, T = times(F, LOC[m])[1], ok = j && j !== 'tbd';
@@ -526,6 +540,11 @@ on('x-one', async () => { if (!ready()) return; $('x-msg').textContent='يجري
   const p = $('poster'); p.innerHTML = posterHTML([ui.m]);
   try { const b = await shot(p); p.innerHTML = ''; track('تحميل صورة مسجد', LOC[ui.m].name); await give(b, `جدول_${ui.m==='haram'?'المسجد_الحرام':'المسجد_النبوي'}_${week().start}.png`); $('x-msg').textContent=''; }
   catch (e) { $('x-msg').textContent='تعذّر تجهيز الصورة.'; } });
+on('x-fri', async () => { if (!ready()) return; $('x-msg').textContent='يجري تجهيز صورة الجمعة…';
+  const p = $('poster'); p.innerHTML = fridayHTML();
+  try { const b = await shot(p); track('تحميل صورة مسجد', 'خطيبا الجمعة'); await give(b, `خطيبا_الجمعة_${week().start}.png`); $('x-msg').textContent=''; }
+  catch (e) { $('x-msg').textContent='تعذّر تجهيز الصورة.'; }
+  finally { p.innerHTML=''; } });
 on('x-both', async () => { if (!ready()) return; $('x-msg').textContent='يجري تجهيز الجدول كاملًا…';
   const p = $('poster'); p.innerHTML = posterHTML(['haram','nabawi']);
   try { const b = await shot(p); track('تحميل الجدول كاملًا'); await give(b, `جدول_أئمة_الحرمين_${week().start}.png`); $('x-msg').textContent=''; }
