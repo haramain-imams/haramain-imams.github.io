@@ -27,7 +27,7 @@
    PICTURE: the schedule itself — five large prayer rows under the mosque banner.
    COLOUR and TYPE: Haram green / Nabawi gold on warm parchment; Noto Kufi for names, IBM Plex for text.
    LAYOUT: one phone column (max 520px): header, mosque switch, tools, day chips, rows, footer. */
-:root{color-scheme:light dark;--bg:light-dark(#ece6d9,#14130f);--card:light-dark(#fff,#1f1d18);--ink:light-dark(#14302a,#efe8d6);--mut:light-dark(#5b5a52,#b7ae98);--rule:light-dark(#ddd3bd,#38342a);--haram:light-dark(#a8761a,#c4913f);--nabawi:light-dark(#127358,#2f8a70);--ac:var(--haram)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14130f);--card:light-dark(#fff,#1f1d18);--ink:light-dark(#14302a,#efe8d6);--mut:light-dark(#5b5a52,#b7ae98);--rule:light-dark(#ddd3bd,#38342a);--haram:light-dark(#a8761a,#c4913f);--nabawi:light-dark(#127358,#2f8a70);--ac:var(--haram)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -40,6 +40,8 @@
 .dr2 em{display:inline-block;font-style:normal;background:#1d5c4b;color:#fff;border-radius:12px;font-size:12px;font-weight:600;padding:1px 11px;margin-bottom:3px}.dr2 em.nb{background:#8a6427}
 .dr2 .arw{width:30px;height:30px;border-radius:50%;border:1.5px solid #c9a24d;display:flex;align-items:center;justify-content:center;color:#8a6427;font-size:16px;line-height:1}
 .newb{text-align:center;margin:-2px 0 8px}.newb[hidden]{display:none}.newb span{display:inline-block;background:#c0392b;color:#fff;border-radius:20px;font-size:12.5px;font-weight:700;padding:2px 12px}
+.orn{display:flex;align-items:center;justify-content:center;gap:7px;width:min(300px,82%);margin:4px auto 8px}.orn i{flex:1;height:1px;background:#b08a3a}.orn span{position:relative;width:6px;height:6px;border:1px solid #b08a3a;background:light-dark(#e9d9ae,#3a3324)}.orn span::after{content:'';position:absolute;inset:-1px;border:1px solid #b08a3a;transform:rotate(45deg)}.orn span.big{width:9px;height:9px;margin:0 2px}
+.poster .orn span{background:#e9d9ae}
 .yr{text-align:center;font-size:12.5px;color:#8a6427;font-weight:600;margin-top:6px}
 .dr .sep{width:2px;background:#c9a24d;border-radius:2px}
 #v-sch,#v-tim{display:none!important}
@@ -161,7 +163,8 @@ body:not(.nabawi) #rows .tx small,body:not(.nabawi) #rows .bk b{color:light-dark
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ft img{filter:invert(1)}}
 .exp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .exp button{min-height:46px;border:0;border-radius:12px;background:#14302a;color:#f0dca6;font-weight:700;cursor:pointer}
-.poster{position:fixed;left:-10000px;top:0;width:540px;padding:18px 16px 14px;color-scheme:light;--bg:#ece6d9;--card:#fff;--ink:#14302a;--mut:#5b5a52;--rule:#ddd3bd;background:#ece6d9;color:#14302a}
+.poster{position:fixed;left:-10000px;top:0;width:540px;padding:18px 16px 14px;color-scheme:light;--bg:#ffffff;--card:#fff;--ink:#14302a;--mut:#5b5a52;--rule:#ddd3bd;background:#ffffff;color:#14302a}
+.poster .fri,.poster .col{border:1px solid #ddd3bd}
 .poster .sec{--ac:#a8761a;margin-top:12px}.poster .sec.nb{--ac:#127358}
 .poster .bn{height:84px;margin:0 0 8px}.poster .bn h2{font-size:26px}
 .poster .hd1 h1{font-size:23px;white-space:nowrap;margin:0 0 10px}.poster .rows{gap:6px}.poster .row{padding:6px}.poster .ft{margin-top:10px}
@@ -175,6 +178,7 @@ body:not(.nabawi) #rows .tx small,body:not(.nabawi) #rows .bk b{color:light-dark
 <div id="cap">
   <header class="hd hd1">
     <h1 class="k">الجَدْوَلُ الأُسْبُوعِيُّ لِأَئِمَّةِ الحَرَمَيْنِ الشَّرِيفَيْنِ</h1>
+    <div class="orn" aria-hidden="true"><i></i><span></span><span class="big"></span><span></span><i></i></div>
     <div class="newb" id="newb" hidden data-noexp><span>جديد: جدول هذا الأسبوع</span></div><div class="dr dr2"><div><em>الأحد</em><b id="d1"></b><i id="g1"></i></div><div class="arw" aria-hidden="true">&larr;</div><div><em class="nb">السبت</em><b id="d2"></b><i id="g2"></i></div></div><div class="yr" id="yr"></div>
   </header>
 <div class="stale" id="stale" data-noexp hidden role="status">لم يُنشر جدول الأسبوع الجديد بعد، وهذا جدول الأسبوع الماضي.</div>
@@ -454,14 +458,14 @@ function fridayHTML(){ const F = days()[5], ok = x => x && x !== 'tbd';
   const col = m => { const M = week().mosques[m], T = times(F, LOC[m])[1];
     const per = (k, lab, cls) => `<span class="lab">${lab}</span>${ok(k) ? `<img class="ph ${cls}" src="${img(k)}" alt="${esc(nm(k))}"><small>${esc(title(k))}</small><b class="n">${esc(LIB[k][0])}</b>` : `<div class="ph tbd ${cls}">؟</div><b class="n">يُعلن لاحقًا</b>`}`;
     return `<div class="col ${m==='nabawi'?'nb':''}"><div class="bn"><img src="${LOC[m].banner}" alt=""><i></i><h2 class="k"><bdi>${LOC[m].name}</bdi><span>${ar(T[0])} ${T[1]}</span></h2></div>${per(M.jumuah, 'الخطيب', 'k1')}${ok(M.jumuahB) ? '<hr>' + per(M.jumuahB, 'الاحتياطي', 'k2') : ''}</div>`; };
-  return `<header class="hd hd1 fh"><h1 class="k">خَطِيبَا الجُمُعَةِ فِي الحَرَمَيْنِ الشَّرِيفَيْنِ</h1><div class="fd">الجمعة ${esc(hij(F))}، ${esc(greg(F))}</div></header>
+  return `<header class="hd hd1 fh"><h1 class="k">خَطِيبَا الجُمُعَةِ فِي الحَرَمَيْنِ الشَّرِيفَيْنِ</h1><div class="orn" aria-hidden="true"><i></i><span></span><span class="big"></span><span></span><i></i></div><div class="fd">الجمعة ${esc(hij(F))}، ${esc(greg(F))}</div></header>
     <div class="fcols">${col('haram')}${col('nabawi')}</div>
     <footer class="ft"><span>جُمع من الجدولين المنشورين لأئمة المسجد الحرام والمسجد النبوي</span><img src="img/sig.png" alt=""></footer>`; }
 function posterHTML(ms){ const D = days(), F = D[5];
   const sec = m => `<section class="sec ${m==='nabawi'?'nb':''}"><div class="bn"><img src="${LOC[m].banner}" alt=""><i></i><h2 class="k"><bdi>${LOC[m].name}</bdi></h2></div><div class="rows">${rowsHTML(m, 0, true)}</div>${ovList(m)}</section>`;
   const fri = `<section class="fri"><h3 class="k">صلاة الجمعة، ${esc(hij(F))}</h3>${ms.map(m => { const j = week().mosques[m].jumuah, T = times(F, LOC[m])[1], ok = j && j !== 'tbd';
     return `<div class="fr ${m==='nabawi'?'nb':''}"><div class="tag">${LOC[m].name}<span>${ar(T[0])} ${T[1]}</span></div>${ok ? `<img class="ph" src="${img(j)}" alt="${esc(nm(j))}">` : ''}<div class="tx"><small>${ok ? 'خطيب الجمعة: ' + esc(title(j)) : 'خطيب الجمعة وإمامها'}</small><strong class="k">${ok ? esc(LIB[j][0]) : 'يُعلن لاحقًا'}</strong>${jbH(week().mosques[m])}</div></div>`; }).join('')}</section>`;
-  return `<header class="hd hd1"><h1 class="k">الجَدْوَلُ الأُسْبُوعِيُّ لِأَئِمَّةِ الحَرَمَيْنِ الشَّرِيفَيْنِ</h1><div class="dr dr2"><div><em>الأحد</em><b>${esc(noY(hij(D[0]), 'هـ'))}</b><i>${esc(noY(greg(D[0]), 'م'))}</i></div><div class="arw">&larr;</div><div><em class="nb">السبت</em><b>${esc(noY(hij(D[6]), 'هـ'))}</b><i>${esc(noY(greg(D[6]), 'م'))}</i></div></div><div class="yr">${esc(yrs(D))}</div></header>
+  return `<header class="hd hd1"><h1 class="k">الجَدْوَلُ الأُسْبُوعِيُّ لِأَئِمَّةِ الحَرَمَيْنِ الشَّرِيفَيْنِ</h1><div class="orn" aria-hidden="true"><i></i><span></span><span class="big"></span><span></span><i></i></div><div class="dr dr2"><div><em>الأحد</em><b>${esc(noY(hij(D[0]), 'هـ'))}</b><i>${esc(noY(greg(D[0]), 'م'))}</i></div><div class="arw">&larr;</div><div><em class="nb">السبت</em><b>${esc(noY(hij(D[6]), 'هـ'))}</b><i>${esc(noY(greg(D[6]), 'م'))}</i></div></div><div class="yr">${esc(yrs(D))}</div></header>
     ${ms.map(sec).join('')}${friShow(ms) ? fri : ''}
     <footer class="ft"><span>جُمع من الجدولين المنشورين لأئمة المسجد الحرام والمسجد النبوي</span><img src="img/sig.png" alt=""></footer>`; }
 
