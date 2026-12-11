@@ -39,6 +39,7 @@
 .dr.dr2{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);align-items:center;gap:8px;max-width:360px;margin:0 auto;text-align:center}
 .dr2 em{display:inline-block;font-style:normal;background:#1d5c4b;color:#fff;border-radius:12px;font-size:12px;font-weight:600;padding:1px 11px;margin-bottom:3px}.dr2 em.nb{background:#8a6427}
 .dr2 .arw{width:30px;height:30px;border-radius:50%;border:1.5px solid #c9a24d;display:flex;align-items:center;justify-content:center;color:#8a6427;font-size:16px;line-height:1}
+.newb{text-align:center;margin:-2px 0 8px}.newb[hidden]{display:none}.newb span{display:inline-block;background:#c0392b;color:#fff;border-radius:20px;font-size:12.5px;font-weight:700;padding:2px 12px}
 .yr{text-align:center;font-size:12.5px;color:#8a6427;font-weight:600;margin-top:6px}
 .dr .sep{width:2px;background:#c9a24d;border-radius:2px}
 #v-sch,#v-tim{display:none!important}
@@ -174,7 +175,7 @@ body:not(.nabawi) #rows .tx small,body:not(.nabawi) #rows .bk b{color:light-dark
 <div id="cap">
   <header class="hd hd1">
     <h1 class="k">الجَدْوَلُ الأُسْبُوعِيُّ لِأَئِمَّةِ الحَرَمَيْنِ الشَّرِيفَيْنِ</h1>
-    <div class="dr dr2"><div><em>الأحد</em><b id="d1"></b><i id="g1"></i></div><div class="arw" aria-hidden="true">&larr;</div><div><em class="nb">السبت</em><b id="d2"></b><i id="g2"></i></div></div><div class="yr" id="yr"></div>
+    <div class="newb" id="newb" hidden data-noexp><span>جديد: جدول هذا الأسبوع</span></div><div class="dr dr2"><div><em>الأحد</em><b id="d1"></b><i id="g1"></i></div><div class="arw" aria-hidden="true">&larr;</div><div><em class="nb">السبت</em><b id="d2"></b><i id="g2"></i></div></div><div class="yr" id="yr"></div>
   </header>
 <div class="stale" id="stale" data-noexp hidden role="status">لم يُنشر جدول الأسبوع الجديد بعد، وهذا جدول الأسبوع الماضي.</div>
 <div class="hero" data-noexp><img id="himg" src="img/makkah3.jpg" alt=""><i></i>
@@ -556,6 +557,7 @@ on('x-both', async () => { if (!ready()) return; $('x-msg').textContent='يجر�
   finally { p.innerHTML=''; } });
 
 render();
+(() => { const L = latest(); if (cur !== L || todayKey !== L) return; let seen = null; try { seen = localStorage.getItem('hi-seen-week'); localStorage.setItem('hi-seen-week', L); } catch (e) {} if (seen !== L) $('newb').hidden = false; })();
 const cd = document.querySelector('.days [aria-pressed=true]'); if (cd) cd.scrollIntoView({ block:'nearest', inline:'center' });
 
 /* ===== الصلاة القادمة ===== */
