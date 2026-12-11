@@ -355,7 +355,8 @@ weeks = (STATE && STATE.weeks) || {};
 try { const s = JSON.parse(localStorage.getItem('hrm3') || '{}'); if (s.m) ui.m = s.m; } catch (e) {}
 if (!Object.keys(weeks).length) weeks[DEFAULT.start] = JSON.parse(JSON.stringify(DEFAULT));
 const latest = () => Object.keys(weeks).sort().pop();
-cur = latest();
+const nowWeek = () => Object.keys(weeks).sort().filter(k => k <= todayKey).pop() || latest();
+cur = nowWeek();
 const local = () => { try { localStorage.setItem('hrm3', JSON.stringify({ m: ui.m })); } catch (e) {} };
 
 function clean(W){ for (const m of ['haram','nabawi']) { const O = W.mosques[m].ov; if (O) for (const d in O) for (const k in O[d]) { const o = O[d][k]; if (!(o.i in LIB)) o.i = 'tbd'; if (!(o.b in LIB)) o.b = 'tbd'; } } for (const m of ['haram','nabawi']) for (const f of ['imams','backups']) { const a = W.mosques[m][f]; for (let i=0;i<5;i++) if (!(a[i] in LIB) && a[i] !== 'tbd') a[i] = 'tbd'; } for (const m of ['haram','nabawi']) { const j = W.mosques[m].jumuah; if (!(j in LIB)) W.mosques[m].jumuah = 'tbd'; const jb = W.mosques[m].jumuahB; if (jb != null && !(jb in LIB)) W.mosques[m].jumuahB = 'tbd'; } return W; }
@@ -389,7 +390,7 @@ function render(){
   $('bday').textContent = ui.view==='sch' ? `${DN[ui.day]} ${hijShort(D[ui.day])}` : 'الأسبوع كاملًا';
 
   const ks = Object.keys(weeks).sort().reverse();
-  $('wkbar').hidden = ks.length < 2;
+  $('wkbar').hidden = ks.length < 2 || !ui.pen;
   $('wksel').innerHTML = ks.map(k => `<option value="${k}"${k===cur?' selected':''}>${esc(DN[0]+' '+hij(parse(k)))}</option>`).join('');
 
   $('days').innerHTML = D.map((d,i) => `<button data-i="${i}" aria-pressed="${i===ui.day}" class="${key(d)===todayKey?'td':''}"><b>${DN[i]}</b><span>${esc(hijShort(d))}</span></button>`).join('');
@@ -487,7 +488,7 @@ on('e-del-no', () => { $('e-conf').hidden = true; });
 on('e-del-yes', async () => { const k = cur, keep = weeks[k]; $('e-conf').hidden = true;
   delete weeks[k]; const ok = await persist();
   if (!ok) { weeks[k] = keep; $('e-msg').className='msg err'; $('e-msg').textContent='تعذّر الحذف؛ لم يتغير شيء.'; return; }
-  draft=null; ui.edit=false; cur = latest(); pickDay(); render(); $('sync').textContent = 'حُذف جدول الأسبوع.'; });
+  draft=null; ui.edit=false; cur = nowWeek(); pickDay(); render(); $('sync').textContent = 'حُذف جدول الأسبوع.'; });
 on('n-cancel', () => { ui.add=false; render(); });
 $('days').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ui.day = +b.dataset.i; render(); });
 $('rows').addEventListener('click', e => { const p = e.target.closest('[data-pen]'); if (p) { openPan(+p.dataset.pen); return; }
