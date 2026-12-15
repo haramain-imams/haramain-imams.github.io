@@ -49,7 +49,8 @@
 .tl{display:block;width:100%;margin:12px 0 0;border:0;background:none;font-size:14px;color:var(--ac);font-weight:700;text-decoration:underline;cursor:pointer}
 .exp{grid-template-columns:1fr!important}
 .exp .xch{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.exp .xch[hidden]{display:none}.exp .xch #x-fri{grid-column:1/-1}.exp .xch #x-fri[hidden]{display:none}
+.exp .xch[hidden]{display:none}.exp .xch #x-fri{grid-column:1/-1}
+.xch #x-both[hidden]{display:none}.xch #x-both[hidden]+#x-one{grid-column:1/-1}.exp .xch #x-fri[hidden]{display:none}
 .poster .fh h1{font-size:24px;margin:0 0 4px}.poster .fd{text-align:center;color:var(--mut);font-size:15px;margin:0 0 10px}
 .poster .fcols{display:grid;grid-template-columns:1fr 1fr;gap:10px}.poster .col{--ac:#a8761a;background:#fff;border-radius:16px;overflow:hidden;text-align:center;padding-bottom:12px}.poster .col.nb{--ac:#127358}
 .poster .col .bn{height:64px;margin:0 0 8px;border-radius:0}.poster .col .bn h2{font-size:19px;justify-content:center;flex-direction:column;gap:2px;padding:0 8px}.poster .col .bn h2 span{font-size:12px}
@@ -168,6 +169,9 @@ body:not(.nabawi) #rows .tx small,body:not(.nabawi) #rows .bk b{color:light-dark
 .poster .sec{--ac:#a8761a;margin-top:12px}.poster .sec.nb{--ac:#127358}
 .poster .bn{height:84px;margin:0 0 8px}.poster .bn h2{font-size:26px}
 .poster .hd1 h1{font-size:23px;white-space:nowrap;margin:0 0 10px}.poster .rows{gap:6px}.poster .row{padding:6px}.poster .ft{margin-top:10px}
+.poster .dr2{max-width:470px;gap:12px;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr)}.poster .dr2 em{font-size:16px;padding:2px 16px;border-radius:14px;margin-bottom:5px}.poster .dr2 b{font-size:24px}.poster .dr2 i{font-size:17px}.poster .dr2 .arw{width:40px;height:40px;font-size:21px}.poster .yr{font-size:17px;margin-top:10px}
+.poster.solo .bn{position:relative;background:linear-gradient(270deg,rgba(255,255,255,.94),rgba(255,255,255,.6));border-radius:12px;border-right:7px solid var(--ac);height:64px;margin:6px 0 10px}.poster.solo .bn::before{content:"";position:absolute;right:3px;top:8px;bottom:8px;width:3px;border-radius:2px;background:#c9a24d}.poster.solo .bn img,.poster.solo .bn i{display:none}.poster.solo .bn h2{color:var(--ac);text-shadow:none;justify-content:flex-start;padding:0 20px;font-size:28px}.poster.solo .row{background:rgba(255,255,255,.82);padding:10px}.poster.solo .rows{gap:9px}.poster.solo .pr{flex-basis:92px}.poster.solo .pr b{font-size:21px}.poster.solo .pr span{font-size:17px}.poster.solo .ph:not(.tbd){width:78px;height:78px;flex-basis:78px}.poster.solo .tx small{font-size:15px}.poster.solo .tx strong{font-size:20px}.poster.solo .bk{font-size:15.5px}.poster.solo .bk img{width:28px;height:28px}.poster.nbsolo{background:linear-gradient(rgba(255,255,255,.86),rgba(255,255,255,.9)),url(img/up_nb_bg.jpg) center/cover no-repeat}.poster.hrsolo{background:linear-gradient(rgba(255,255,255,.94),rgba(255,255,255,.93) 22%,rgba(255,255,255,.84) 38%,rgba(255,255,255,.9)),url(img/up_hr_bg.jpg) center/cover no-repeat}
+/* خلفية الصفحة حسب المسجد */:root{--ov1:rgba(255,255,255,.93);--ov2:rgba(255,255,255,.85);--ov1:light-dark(rgba(255,255,255,.93),rgba(20,19,15,.93));--ov2:light-dark(rgba(255,255,255,.85),rgba(20,19,15,.88))}body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(var(--ov1),var(--ov1) 25%,var(--ov2) 45%,var(--ov2)),url(img/up_hr_bg.jpg) center/cover no-repeat}body.nabawi::before{background:linear-gradient(var(--ov2),var(--ov2)),url(img/up_nb_bg.jpg) center/cover no-repeat}#cap{background:transparent}.hero{background:transparent;padding:0}.hero>img,.hero>i{display:none}.hero .sw{background:var(--card);background:light-dark(rgba(255,255,255,.8),rgba(31,29,24,.8));border:1px solid var(--rule);-webkit-backdrop-filter:none;backdrop-filter:none}.hero .sw button{color:var(--mut)}.hero .sw button[aria-selected=true]{background:var(--ac);color:#fff}.hero .tools button{border-color:var(--ac);color:var(--ac);background:var(--card)}.hero .tools button[aria-pressed=true]{background:var(--ac);color:#fff;border-color:var(--ac)}.row{background:light-dark(rgba(255,255,255,.88),rgba(31,29,24,.88))}.poster .row{background:#fff}.poster.solo .row{background:rgba(255,255,255,.82)}
 .pv{display:block;width:100%;min-height:44px;margin-top:10px;border:1.5px dashed var(--ac);border-radius:12px;background:transparent;color:var(--ac);font-weight:700;cursor:pointer}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;z-index:50}
 .ov img{max-width:100%;max-height:78vh;border-radius:10px}
@@ -263,7 +267,7 @@ body:not(.nabawi) #rows .tx small,body:not(.nabawi) #rows .bk b{color:light-dark
 
 <div class="exp">
   <button id="x-save" type="button">حفظ الجدول</button>
-  <div class="xch" id="x-ch" hidden><button id="x-both">جدول الحرمين</button><button id="x-one">جدول المسجد الحرام</button><button id="x-fri" hidden>جدول الجمعة</button></div>
+  <div class="xch" id="x-ch" hidden><button id="x-both" hidden>جدول الحرمين</button><button id="x-one">جدول المسجد الحرام</button><button id="x-fri" hidden>جدول الجمعة</button></div>
 </div>
 <p class="msg" id="x-msg"></p>
 <div class="poster" id="poster" aria-hidden="true"></div>
@@ -547,16 +551,16 @@ async function exportM(m){ const keep = ui.m, kv = ui.edit; ui.m = m; ui.edit=fa
   const b = await shot($('cap')); ui.m = keep; ui.edit = kv; render(); return b; }
 const ready = () => { if (typeof html2canvas === 'undefined') { $('x-msg').textContent='تعذّر تحميل أداة التصوير. تحقق من الاتصال ثم أعد المحاولة.'; return false; } return true; };
 on('x-one', async () => { if (!ready()) return; $('x-msg').textContent='يجري تجهيز الصورة…';
-  const p = $('poster'); p.innerHTML = posterHTML([ui.m]);
+  const p = $('poster'); p.classList.add('solo'); p.classList.toggle('nbsolo', ui.m === 'nabawi'); p.classList.toggle('hrsolo', ui.m === 'haram'); p.innerHTML = posterHTML([ui.m]);
   try { const b = await shot(p); p.innerHTML = ''; track('تحميل صورة مسجد', LOC[ui.m].name); await give(b, `جدول_${ui.m==='haram'?'المسجد_الحرام':'المسجد_النبوي'}_${week().start}.png`); $('x-msg').textContent=''; }
   catch (e) { $('x-msg').textContent='تعذّر تجهيز الصورة.'; } });
 on('x-fri', async () => { if (!ready()) return; $('x-msg').textContent='يجري تجهيز صورة الجمعة…';
-  const p = $('poster'); p.innerHTML = fridayHTML();
+  const p = $('poster'); p.classList.remove('solo','nbsolo','hrsolo'); p.innerHTML = fridayHTML();
   try { const b = await shot(p); track('تحميل صورة مسجد', 'خطيبا الجمعة'); await give(b, `خطيبا_الجمعة_${week().start}.png`); $('x-msg').textContent=''; }
   catch (e) { $('x-msg').textContent='تعذّر تجهيز الصورة.'; }
   finally { p.innerHTML=''; } });
 on('x-both', async () => { if (!ready()) return; $('x-msg').textContent='يجري تجهيز الجدول كاملًا…';
-  const p = $('poster'); p.innerHTML = posterHTML(['haram','nabawi']);
+  const p = $('poster'); p.classList.remove('solo','nbsolo','hrsolo'); p.innerHTML = posterHTML(['haram','nabawi']);
   try { const b = await shot(p); track('تحميل الجدول كاملًا'); await give(b, `جدول_أئمة_الحرمين_${week().start}.png`); $('x-msg').textContent=''; }
   catch (e) { $('x-msg').textContent='تعذّر تجهيز الصورة.'; }
   finally { p.innerHTML=''; } });
