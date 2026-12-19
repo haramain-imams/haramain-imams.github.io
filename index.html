@@ -359,7 +359,7 @@ weeks = (STATE && STATE.weeks) || {};
 try { const s = JSON.parse(localStorage.getItem('hrm3') || '{}'); if (s.m) ui.m = s.m; } catch (e) {}
 if (!Object.keys(weeks).length) weeks[DEFAULT.start] = JSON.parse(JSON.stringify(DEFAULT));
 const latest = () => Object.keys(weeks).sort().pop();
-const nowWeek = () => { const ks = Object.keys(weeks).sort(), b = ks.filter(k => k <= todayKey).pop(); if (!b) return latest(); const nx = ks.find(k => k > b), sat = addDays(parse(b), 6); if (nx && key(sat) === todayKey) { const t = times(sat, LOC.haram)[4][0].split(':').map(Number), n = RT(); if (n.getHours()*60 + n.getMinutes() >= (t[0] < 12 ? t[0] + 12 : t[0])*60 + t[1]) return nx; } return b; };
+const nowWeek = () => { const ks = Object.keys(weeks).sort(), b = ks.filter(k => k <= todayKey).pop(); if (!b) return latest(); return ks.find(k => k > b) || b; };
 cur = nowWeek();
 const local = () => { try { localStorage.setItem('hrm3', JSON.stringify({ m: ui.m })); } catch (e) {} };
 
