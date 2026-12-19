@@ -359,7 +359,7 @@ weeks = (STATE && STATE.weeks) || {};
 try { const s = JSON.parse(localStorage.getItem('hrm3') || '{}'); if (s.m) ui.m = s.m; } catch (e) {}
 if (!Object.keys(weeks).length) weeks[DEFAULT.start] = JSON.parse(JSON.stringify(DEFAULT));
 const latest = () => Object.keys(weeks).sort().pop();
-const nowWeek = () => Object.keys(weeks).sort().filter(k => k <= todayKey).pop() || latest();
+const nowWeek = () => { const ks = Object.keys(weeks).sort(), b = ks.filter(k => k <= todayKey).pop(); if (!b) return latest(); const nx = ks.find(k => k > b), sat = addDays(parse(b), 6); if (nx && key(sat) === todayKey) { const t = times(sat, LOC.haram)[4][0].split(':').map(Number), n = RT(); if (n.getHours()*60 + n.getMinutes() >= (t[0] < 12 ? t[0] + 12 : t[0])*60 + t[1]) return nx; } return b; };
 cur = nowWeek();
 const local = () => { try { localStorage.setItem('hrm3', JSON.stringify({ m: ui.m })); } catch (e) {} };
 
@@ -566,16 +566,18 @@ on('x-both', async () => { if (!ready()) return; $('x-msg').textContent='يجر�
   finally { p.innerHTML=''; } });
 
 render();
-(() => { const L = latest(); if (cur !== L || todayKey !== L) return; let seen = null; try { seen = localStorage.getItem('hi-seen-week'); localStorage.setItem('hi-seen-week', L); } catch (e) {} if (seen !== L) $('newb').hidden = false; })();
+(() => { const L = latest(); if (cur !== L) return; let seen = null; try { seen = localStorage.getItem('hi-seen-week'); localStorage.setItem('hi-seen-week', L); } catch (e) {} if (seen !== L) $('newb').hidden = false; })();
 const cd = document.querySelector('.days [aria-pressed=true]'); if (cd) cd.scrollIntoView({ block:'nearest', inline:'center' });
 
 /* ===== الصلاة القادمة ===== */
 function nextCard(){ const el = $('next'); const D = days(), ti = D.findIndex(d => key(d) === key(RT()));
-  if (ti < 0) { el.hidden = true; return; }
+  const pre = ti < 0 && key(addDays(D[0], -1)) === key(RT());
+  if (ti < 0 && !pre) { el.hidden = true; return; }
   const n = RT(), mins = n.getHours()*60 + n.getMinutes(), W = week(), M = W.mosques[ui.m];
   const toMin = (t, k) => { let [h, m] = t[0].split(':').map(Number); if (k > 0 && h < 12) h += 12; return h*60 + m; };
-  let di = ti, T = times(D[ti], LOC[ui.m]), k = T.findIndex((t, i) => toMin(t, i) > mins), left;
-  if (k < 0) { if (ti >= 6) { el.hidden = true; return; } di = ti + 1; T = times(D[di], LOC[ui.m]); k = 0; left = 24*60 - mins + toMin(T[0], 0); }
+  let di = ti, T = pre ? times(D[0], LOC[ui.m]) : times(D[ti], LOC[ui.m]), k = pre ? -1 : T.findIndex((t, i) => toMin(t, i) > mins), left;
+  if (pre) { di = 0; k = 0; left = 24*60 - mins + toMin(T[0], 0); }
+  else if (k < 0) { if (ti >= 6) { el.hidden = true; return; } di = ti + 1; T = times(D[di], LOC[ui.m]); k = 0; left = 24*60 - mins + toMin(T[0], 0); }
   else left = toMin(T[k], k) - mins;
   const jum = di === 5 && k === 1, who = jum ? M.jumuah : pick(M, di, k).i;
   const name = who && who !== 'tbd' ? `${LIB[who][3] || 'الشيخ'} ${LIB[who][0]}` : 'يُعلن لاحقًا';
