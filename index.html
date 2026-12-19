@@ -50,6 +50,21 @@
 .exp{grid-template-columns:1fr!important}
 .exp .xch{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .exp .xch[hidden]{display:none}.exp .xch #x-fri{grid-column:1/-1}
+/* اقتراحات الزوار */
+.sugb{display:block;margin:10px auto 0;background:none;border:1.5px solid var(--rule);color:var(--ink);border-radius:22px;padding:7px 16px;font:inherit;font-size:14px;cursor:pointer}
+.sugw{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;justify-content:center}
+.sugw[hidden]{display:none}
+.sugs{width:100%;max-width:520px;background:var(--card);color:var(--ink);border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.2)}
+.sugs h3{margin:0 0 10px;font-size:18px;color:#127358;display:flex;justify-content:space-between;align-items:center}
+.sugs h3 button{background:none;border:0;font-size:22px;color:var(--mut);cursor:pointer}
+.sugr{display:flex;gap:10px;align-items:center;margin-bottom:8px;font-size:14px;color:var(--mut)}
+.sugr button,.sugc button{border:1.5px solid #127358;background:none;color:#127358;border-radius:20px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}
+.sugr button{font-size:20px;padding:2px 12px}
+.sugr button[aria-pressed=true],.sugc button[aria-pressed=true]{background:#127358;color:#fff}
+.sugc{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.sugs textarea{width:100%;min-height:90px;border:1.5px solid var(--rule);border-radius:12px;padding:8px;font:inherit;font-size:15px;background:var(--card);color:var(--ink);resize:vertical}
+.sugs .send{width:100%;margin-top:10px;min-height:44px;border:0;border-radius:12px;background:#127358;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.sugs .sm{font-size:13px;color:var(--mut);min-height:18px;margin-top:6px;text-align:center}
 .xch #x-both[hidden]{display:none}.xch #x-both[hidden]+#x-one{grid-column:1/-1}.exp .xch #x-fri[hidden]{display:none}
 .poster .fh h1{font-size:24px;margin:0 0 4px}.poster .fd{text-align:center;color:var(--mut);font-size:15px;margin:0 0 10px}
 .poster .fcols{display:grid;grid-template-columns:1fr 1fr;gap:10px}.poster .col{--ac:#a8761a;background:#fff;border-radius:16px;overflow:hidden;text-align:center;padding-bottom:12px}.poster .col.nb{--ac:#127358}
@@ -270,6 +285,15 @@ body:not(.nabawi) #rows .tx small,body:not(.nabawi) #rows .bk b{color:light-dark
   <div class="xch" id="x-ch" hidden><button id="x-both" hidden>جدول الحرمين</button><button id="x-one">جدول المسجد الحرام</button><button id="x-fri" hidden>جدول الجمعة</button></div>
 </div>
 <p class="msg" id="x-msg"></p>
+<button type="button" class="sugb" id="sug-open" data-noexp>💬 اقتراح أو ملاحظة</button>
+<div class="sugw" id="sug" hidden data-noexp><div class="sugs" role="dialog" aria-modal="true" aria-labelledby="sug-t">
+  <h3><span id="sug-t">💬 أرسل اقتراحك</span><button type="button" id="sug-x" aria-label="إغلاق">×</button></h3>
+  <div class="sugr">هل أفادك الجدول؟ <button type="button" data-g="👍" aria-pressed="false">👍</button><button type="button" data-g="👎" aria-pressed="false">👎</button></div>
+  <div class="sugc"><button type="button" aria-pressed="false">خطأ في اسم</button><button type="button" aria-pressed="false">إمام ناقص</button><button type="button" aria-pressed="false">اقتراح تحسين</button><button type="button" aria-pressed="false">أخرى</button></div>
+  <textarea id="sug-txt" maxlength="500" placeholder="اكتب اقتراحك أو ملاحظتك هنا…"></textarea>
+  <button type="button" class="send" id="sug-send">إرسال</button>
+  <p class="sm" id="sug-m" role="status"></p>
+</div></div>
 <div class="poster" id="poster" aria-hidden="true"></div>
 <p class="msg" id="sync"></p>
 <button id="b-preview" class="pv" hidden>معاينة الصفحة كما يراها الجمهور</button>
@@ -549,6 +573,27 @@ const track = (ev, m) => { if (!LOG || !onGH) return; try {
   fetch(LOG + '?' + q, { method: 'GET', mode: 'no-cors', keepalive: true }).catch(() => {}); } catch (e) {} };
 async function exportM(m){ const keep = ui.m, kv = ui.edit; ui.m = m; ui.edit=false; render(); await new Promise(r => setTimeout(r, 300));
   const b = await shot($('cap')); ui.m = keep; ui.edit = kv; render(); return b; }
+/* ===== اقتراحات الزوار: تصل إلى ورقة «الاقتراحات» في ملف العدّاد ===== */
+(() => { const URL_S = 'https://script.google.com/macros/s/AKfycbxDgYbvT5Uf-KsB0ha8KxaSJY-mtHLeD4oyxtydF25QosYCrRlA3uw8E8epR9RikRDVhQ/exec';
+  const W = $('sug'), M = $('sug-m'); let g = '', t = '';
+  const open = () => { W.hidden = false; M.textContent = ''; setTimeout(() => $('sug-txt').focus(), 50); };
+  const close = () => { W.hidden = true; };
+  on('sug-open', open); on('sug-x', close); W.addEventListener('click', e => { if (e.target === W) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !W.hidden) close(); });
+  W.querySelectorAll('.sugr button').forEach(b => b.onclick = () => { g = g === b.dataset.g ? '' : b.dataset.g; W.querySelectorAll('.sugr button').forEach(x => x.setAttribute('aria-pressed', x.dataset.g === g)); });
+  W.querySelectorAll('.sugc button').forEach(b => b.onclick = () => { t = t === b.textContent ? '' : b.textContent; W.querySelectorAll('.sugc button').forEach(x => x.setAttribute('aria-pressed', x.textContent === t)); });
+  on('sug-send', () => { const x = $('sug-txt').value.trim();
+    if (!x && !g) { M.textContent = 'اكتب اقتراحك أو اختر 👍 أو 👎.'; return; }
+    let last = 0; try { last = +localStorage.getItem('hi-sug-t') || 0; } catch (e) {}
+    if (Date.now() - last < 60000) { M.textContent = 'أرسلتَ قبل قليل، انتظر دقيقة ثم أعد المحاولة.'; return; }
+    if (!location.hostname.endsWith('github.io')) { M.textContent = 'الإرسال يعمل في رابط الجمهور فقط.'; return; }
+    let vid = ''; try { vid = localStorage.getItem('hrm-vid') || ''; } catch (e) {}
+    const q = new URLSearchParams({ e: 'اقتراح', t, g, x, v: vid, w: cur || '', d: /iPhone|iPad/.test(navigator.userAgent) ? 'iOS' : /Android/.test(navigator.userAgent) ? 'Android' : 'أخرى' });
+    fetch(URL_S + '?' + q, { method: 'GET', mode: 'no-cors', keepalive: true }).catch(() => {});
+    try { localStorage.setItem('hi-sug-t', String(Date.now())); } catch (e) {}
+    $('sug-txt').value = ''; g = ''; t = ''; W.querySelectorAll('[aria-pressed]').forEach(x => x.setAttribute('aria-pressed', 'false'));
+    M.textContent = 'وصل اقتراحك، جزاك الله خيرًا 🌿'; setTimeout(close, 1800); });
+})();
 const ready = () => { if (typeof html2canvas === 'undefined') { $('x-msg').textContent='تعذّر تحميل أداة التصوير. تحقق من الاتصال ثم أعد المحاولة.'; return false; } return true; };
 on('x-one', async () => { if (!ready()) return; $('x-msg').textContent='يجري تجهيز الصورة…';
   const p = $('poster'); p.classList.add('solo'); p.classList.toggle('nbsolo', ui.m === 'nabawi'); p.classList.toggle('hrsolo', ui.m === 'haram'); p.innerHTML = posterHTML([ui.m]);
