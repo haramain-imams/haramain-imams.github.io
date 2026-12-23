@@ -112,6 +112,7 @@ button,select,input{font:inherit;color:inherit}
 .next .pg{flex:0 0 100%;height:5px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:2px}
 .next .pg i{display:block;height:100%;background:#e3c27a;border-radius:3px}
 .row.nx{border:2px solid #c9a24a;box-shadow:0 0 0 3px rgba(201,162,74,.18)}
+.row.jm{border:2px solid #b5606f}
 </style>
 </head>
 <body>
@@ -452,8 +453,8 @@ function rowsHTML(m, di, base){ const M = week().mosques[m], T = times(days()[di
   return PR.map((p,k) => { const P = base ? { i: M.imams[k], b: M.backups[k], ov: false } : pick(M, di, k), ik = P.i, bk = P.b, jum = fri && k===1;
     const pb = pen && !jum ? `<button type="button" class="pen" data-pen="${k}" aria-label="تعديل إمام ${p}">✎</button>` : '', hc = pb ? ' hp' : '', ob = P.ov ? '<span class="ovb">تغيير لهذا اليوم</span>' : '';
     const head = `<div class="pr"><b class="k">${jum?'الجمعة':p}</b><span>${ar(T[k][0])} ${T[k][1]}</span></div>`;
-    if (jum) { const j = M.jumuah; if (j && j !== 'tbd') return `<article class="row">${head}<img class="ph" src="${img(j)}" alt="${esc(LIB[j][0])}"><div class="tx"><small>خطيب الجمعة: ${esc(title(j))}</small><strong class="k">${esc(LIB[j][0])}</strong>${jbH(M)}</div></article>`;
-      return `<article class="row">${head}<div class="ph tbd">؟</div><div class="tx"><small>خطيب الجمعة وإمامها</small><strong class="k">يُعلن لاحقًا</strong>${jbH(M)}</div></article>`; }
+    if (jum) { const j = M.jumuah; if (j && j !== 'tbd') return `<article class="row jm">${head}<img class="ph" src="${img(j)}" alt="${esc(LIB[j][0])}"><div class="tx"><small>خطيب الجمعة: ${esc(title(j))}</small><strong class="k">${esc(LIB[j][0])}</strong>${jbH(M)}</div></article>`;
+      return `<article class="row jm">${head}<div class="ph tbd">؟</div><div class="tx"><small>خطيب الجمعة وإمامها</small><strong class="k">يُعلن لاحقًا</strong>${jbH(M)}</div></article>`; }
     if (ik==='tbd') return `<article class="row${hc}">${head}<div class="ph tbd">؟</div><div class="tx"><small>الإمام</small><strong class="k">يُعلن لاحقًا</strong>${ob}</div>${pb}</article>`;
     return `<article class="row${hc}">${head}<img class="ph" src="${img(ik)}" alt="${esc(nm(ik))}"><div class="tx"><small>${esc(title(ik))}</small><strong class="k">${esc(LIB[ik][0])}</strong>
       ${bk==='tbd'?'':`<div class="bk"><img src="${img(bk)}" alt="${esc(nm(bk))}"><b>الاحتياطي:</b> <em>${esc(shortName(bk))}</em></div>`}${ob}</div>${pb}</article>`; }).join(''); }
