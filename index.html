@@ -108,6 +108,11 @@ button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+.next .pg{flex:0 0 100%;height:5px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:2px}
+.next .pg i{display:block;height:100%;background:#e3c27a;border-radius:3px}
+.row.nx{border:2px solid #c9a24a;box-shadow:0 0 0 3px rgba(201,162,74,.18)}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -630,13 +635,18 @@ function nextCard(){ const el = $('next'); const D = days(), ti = D.findIndex(d 
   el.innerHTML = `${who && who !== 'tbd' ? `<img src="${img(who)}" alt="${esc(nm(who))}">` : ''}<div class="nt"><small>الصلاة القادمة${di !== ti ? ' (غدًا)' : ''}</small>
     <strong class="k">${jum ? 'الجمعة' : PR[k]}: ${ar(T[k][0])} ${T[k][1]}</strong><span>${esc(name)}</span></div>
     <div class="cd5" aria-hidden="true"><div><b data-u="h"></b><span>ساعة</span></div><div><b data-u="m"></b><span>دقيقة</span></div><div><b data-u="s"></b><span>ثانية</span></div></div>
-    <div class="alert" hidden>اقترب أذان ${jum ? 'الجمعة' : PR[k]}</div>`;
+    <div class="alert" hidden>اقترب أذان ${jum ? 'الجمعة' : PR[k]}</div><div class="pg" aria-hidden="true"><i></i></div>`;
+  { const at = (d, t, i) => { const x = new Date(d), q = t[i][0].split(':').map(Number); x.setHours(i > 0 && q[0] < 12 ? q[0] + 12 : q[0], q[1], 0, 0); return x.getTime(); };
+    nxS = k > 0 ? at(D[di], T, k - 1) : at(addDays(D[di], -1), times(addDays(D[di], -1), LOC[ui.m]), 4); }
+  document.querySelectorAll('#rows .row.nx').forEach(r => r.classList.remove('nx'));
+  if (!ui.edit && ui.day === di) { const r = $('rows').children[k]; if (r) r.classList.add('nx'); }
   el.hidden = false; tick(); }
-let nxT = 0;
+let nxT = 0, nxS = 0;
 function tick(){ const el = $('next'); if (el.hidden || !nxT) return;
   const s = Math.ceil((nxT - RT().getTime()) / 1000); if (s <= 0) { nextCard(); return; }
   const q = u => el.querySelector(`[data-u=${u}]`); if (!q('s')) return;
   q('h').textContent = ar(Math.floor(s / 3600)); q('m').textContent = ar(String(Math.floor(s % 3600 / 60)).padStart(2, '0')); q('s').textContent = ar(String(s % 60).padStart(2, '0'));
+  { const b = el.querySelector('.pg i'); if (b && nxS) b.style.width = Math.max(2, Math.min(100, (RT().getTime() - nxS) / (nxT - nxS) * 100)).toFixed(1) + '%'; }
   const soon = s < 900; el.classList.toggle('soon', soon); el.querySelector('.alert').hidden = !soon; }
 const _render = render; render = function(){ _render(); nextCard(); };
 render(); setInterval(nextCard, 30000); setInterval(tick, 1000);
