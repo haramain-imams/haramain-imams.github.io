@@ -115,6 +115,29 @@ button,select,input{font:inherit;color:inherit}
 .row.jm{border:2px solid #b5606f}
 .poster .fri{border:2px solid #b5606f!important}
 </style>
+<style>
+.poster .g2{display:grid;grid-template-columns:62px 1fr 1fr;gap:6px;margin-top:12px}
+.poster .gm{position:relative;height:56px;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#a8761a}
+.poster .gm.nb{background:#127358}
+.poster .gm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.poster .gm b{position:relative;color:#fff;font-size:18px}
+.poster .gp{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;border-left:3px solid #c9a24a;padding:0 6px 0 0}
+.poster .gp b{font-size:16px;color:#8a6427}
+.poster .c2{--ac:#a8761a;position:relative;background:#fff;border:1px solid #ddd3bd;border-radius:14px;padding:30px 5px 7px;display:flex;gap:6px;align-items:center;min-height:86px;overflow:hidden}
+.poster .c2.nb{--ac:#127358}
+.poster .c2.jm2{border:2px solid #b5606f}
+.poster .band{position:absolute;top:0;left:0;right:0;background:var(--ac);color:#fff;font-weight:700;font-size:13px;text-align:center;padding:2px 0}
+.poster .ph2{flex:0 0 48px;width:48px;height:48px;border-radius:50%;object-fit:cover;border:2.5px solid var(--ac)}
+.poster .ph2.tbd{display:flex;align-items:center;justify-content:center;background:#f3ecdc;font-size:22px}
+.poster .t2{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px}
+.poster .t2 small{font-size:10.5px;color:var(--ac)}
+.poster .c2:not(.nb) .t2 small{color:#8a6427}
+.poster .t2 strong{display:block;font-size:15px;line-height:1.35;color:#14302a;white-space:nowrap}
+.poster .t2 em{font-style:normal;font-size:10.5px;color:#5b5a52;line-height:1.3}
+.poster .c2:not(.nb) .t2 em b{color:#8a6427}
+.poster .c2.nb .t2 em b{color:#127358}
+.poster.both2 .ft{justify-content:flex-end}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -289,7 +312,7 @@ body:not(.nabawi) #rows .tx small,body:not(.nabawi) #rows .bk b{color:light-dark
 
 <div class="exp">
   <button id="x-save" type="button">حفظ الجدول</button>
-  <div class="xch" id="x-ch" hidden><button id="x-both" hidden>جدول الحرمين</button><button id="x-one">جدول المسجد الحرام</button><button id="x-fri" hidden>جدول الجمعة</button></div>
+  <div class="xch" id="x-ch" hidden><button id="x-both">جدول الحرمين</button><button id="x-one">جدول المسجد الحرام</button><button id="x-fri" hidden>جدول الجمعة</button></div>
 </div>
 <p class="msg" id="x-msg"></p>
 <button type="button" class="sugb" id="sug-open" data-noexp>💬 اقتراح أو ملاحظة</button>
@@ -501,7 +524,7 @@ function posterHTML(ms){ const D = days(), F = D[5];
   const sec = m => `<section class="sec ${m==='nabawi'?'nb':''}"><div class="bn"><img src="${LOC[m].banner}" alt=""><i></i><h2 class="k"><bdi>${LOC[m].name}</bdi></h2></div><div class="rows">${rowsHTML(m, 0, true)}</div>${ovList(m)}</section>`;
   const fri = `<section class="fri"><h3 class="k">صلاة الجمعة، ${esc(hij(F))}</h3>${ms.map(m => { const j = week().mosques[m].jumuah, T = times(F, LOC[m])[1], ok = j && j !== 'tbd';
     return `<div class="fr ${m==='nabawi'?'nb':''}"><div class="tag">${LOC[m].name}<span>${ar(T[0])} ${T[1]}</span></div>${ok ? `<img class="ph" src="${img(j)}" alt="${esc(nm(j))}">` : ''}<div class="tx"><small>${ok ? 'خطيب الجمعة: ' + esc(title(j)) : 'خطيب الجمعة وإمامها'}</small><strong class="k">${ok ? esc(LIB[j][0]) : 'يُعلن لاحقًا'}</strong>${jbH(week().mosques[m])}</div></div>`; }).join('')}</section>`;
-  return `<header class="hd hd1"><h1 class="k">الجَدْوَلُ الأُسْبُوعِيُّ لِأَئِمَّةِ الحَرَمَيْنِ الشَّرِيفَيْنِ</h1><div class="orn" aria-hidden="true"><i></i><span></span><span class="big"></span><span></span><i></i></div><div class="dr dr2"><div><em>الأحد</em><b>${esc(noY(hij(D[0]), 'هـ'))}</b><i>${esc(noY(greg(D[0]), 'م'))}</i></div><div class="arw">&larr;</div><div><em class="nb">السبت</em><b>${esc(noY(hij(D[6]), 'هـ'))}</b><i>${esc(noY(greg(D[6]), 'م'))}</i></div></div><div class="yr">${esc(yrs(D))}</div></header>
+  return `<header class="hd hd1"><h1 class="k">الجَدْوَلُ الأُسْبُوعِيُّ لِأَئِمَّةِ الحَرَمَيْنِ الشَّرِيفَيْنِ</h1><div class="orn" aria-hidden="true"><i></i><span></span><span class="big"></span><span></span><i></i></div><div class="dr dr2"><div><em>الأحد</em><b>${esc(noY(hij(D[0]), 'هـ'))}</b><i>${esc(noY(greg(D[0]), 'م'))}</i></div><div class="arw">&larr;</div><div><em class="nb">السبت</em><b>${esc(noY(hij(D[6]), 'هـ'))}</b><i>${esc(noY(greg(D[6]), 'م'))}</i></div></div><div class="yr">${esc(yrs(D).replace('هـ / ', 'ه · '))}</div></header>
     ${ms.map(sec).join('')}${friShow(ms) ? fri : ''}
     <footer class="ft"><span>جُمع من الجدولين المنشورين لأئمة المسجد الحرام والمسجد النبوي</span><img src="img/sig.png" alt=""></footer>`; }
 
@@ -601,6 +624,20 @@ async function exportM(m){ const keep = ui.m, kv = ui.edit; ui.m = m; ui.edit=fa
     $('sug-txt').value = ''; g = ''; t = ''; W.querySelectorAll('[aria-pressed]').forEach(x => x.setAttribute('aria-pressed', 'false'));
     M.textContent = 'وصل اقتراحك، جزاك الله خيرًا 🌿'; setTimeout(close, 1800); });
 })();
+function posterBoth3(){ const D = days(), W = week(), base = posterHTML(['haram','nabawi']);
+  const T0 = { haram: times(D[0], LOC.haram), nabawi: times(D[0], LOC.nabawi) }, TF = { haram: times(D[5], LOC.haram), nabawi: times(D[5], LOC.nabawi) };
+  const card = (m, i, b, lab, t, jm) => { const cls = 'c2' + (m==='nabawi' ? ' nb' : '') + (jm ? ' jm2' : '');
+    const band = `<div class="band">${lab} ${ar(t[0])} ${t[1]}</div>`;
+    if (!i || i==='tbd') return `<div class="${cls}">${band}<div class="ph2 tbd">؟</div><div class="t2"><small>${jm ? 'خطيب الجمعة' : 'الإمام'}</small><strong class="k">يُعلن لاحقًا</strong></div></div>`;
+    return `<div class="${cls}">${band}<img class="ph2" src="${img(i)}" alt=""><div class="t2"><small>${esc(title(i))}</small><strong class="k">${esc(LIB[i][0])}</strong>${!b||b==='tbd'?'':`<em><b>الاحتياطي:</b> ${esc(shortName(b))}</em>`}</div></div>`; };
+  const rows = PR.map((p,k)=>`<div class="gp"><b class="k">${p}</b></div>${['haram','nabawi'].map(m => card(m, W.mosques[m].imams[k], W.mosques[m].backups[k], 'الأذان', T0[m][k], false)).join('')}`).join('')
+    + `<div class="gp"><b class="k">الجمعة</b></div>${['haram','nabawi'].map(m => card(m, W.mosques[m].jumuah, W.mosques[m].jumuahB, 'الخطبة', TF[m][1], true)).join('')}`;
+  const grid = `<section class="g2"><div></div><div class="gm"><img src="${LOC.haram.banner}" alt=""><b class="k">المسجد الحرام</b></div><div class="gm nb"><img src="${LOC.nabawi.banner}" alt=""><b class="k">المسجد النبوي</b></div>${rows}</section>`;
+  const tmp = document.createElement('div'); tmp.innerHTML = base;
+  tmp.querySelectorAll('.sec').forEach((x,n) => n===0 ? x.outerHTML = grid : x.remove()); tmp.querySelectorAll('.fri').forEach(x => x.remove());
+  const ft = tmp.querySelector('.ft span'); if (ft) ft.remove();
+  return tmp.innerHTML; }
+const fitNames = p => p.querySelectorAll('.t2 strong').forEach(e => { let f = 15; e.style.fontSize = ''; const w = e.parentElement.clientWidth; while (e.scrollWidth > w && f > 11) { f -= .5; e.style.fontSize = f + 'px'; } });
 const ready = () => { if (typeof html2canvas === 'undefined') { $('x-msg').textContent='تعذّر تحميل أداة التصوير. تحقق من الاتصال ثم أعد المحاولة.'; return false; } return true; };
 on('x-one', async () => { if (!ready()) return; $('x-msg').textContent='يجري تجهيز الصورة…';
   const p = $('poster'); p.classList.add('solo'); p.classList.toggle('nbsolo', ui.m === 'nabawi'); p.classList.toggle('hrsolo', ui.m === 'haram'); p.innerHTML = posterHTML([ui.m]);
@@ -612,8 +649,8 @@ on('x-fri', async () => { if (!ready()) return; $('x-msg').textContent='يجري
   catch (e) { $('x-msg').textContent='تعذّر تجهيز الصورة.'; }
   finally { p.innerHTML=''; } });
 on('x-both', async () => { if (!ready()) return; $('x-msg').textContent='يجري تجهيز الجدول كاملًا…';
-  const p = $('poster'); p.classList.remove('solo','nbsolo','hrsolo'); p.innerHTML = posterHTML(['haram','nabawi']);
-  try { const b = await shot(p); track('تحميل الجدول كاملًا'); await give(b, `جدول_أئمة_الحرمين_${week().start}.png`); $('x-msg').textContent=''; }
+  const p = $('poster'); p.classList.remove('solo','nbsolo','hrsolo'); p.classList.add('both2'); p.innerHTML = posterBoth3();
+  try { if (document.fonts && document.fonts.ready) await document.fonts.ready; fitNames(p); const b = await shot(p); p.classList.remove('both2'); track('تحميل الجدول كاملًا'); await give(b, `جدول_أئمة_الحرمين_${week().start}.png`); $('x-msg').textContent=''; }
   catch (e) { $('x-msg').textContent='تعذّر تجهيز الصورة.'; }
   finally { p.innerHTML=''; } });
 
