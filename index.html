@@ -140,6 +140,15 @@ button,select,input{font:inherit;color:inherit}
 .poster .hd1 h1.t2l{white-space:normal;display:flex;flex-direction:column;align-items:center;gap:2px}
 .poster .hd1 h1.t2l span{font-size:28px;white-space:nowrap}
 .poster .yr{display:flex;justify-content:center;align-items:center;gap:12px}
+@media (prefers-reduced-motion: no-preference){
+.next.soon{animation:fxPulse 2.4s ease-in-out infinite}
+.cd5 b.in{display:inline-block;animation:fxSlide .45s ease-out}
+#rows .row.st{animation:fxUp .5s ease-out both}
+}
+@keyframes fxPulse{0%,100%{box-shadow:0 0 0 0 rgba(201,150,63,.55)}50%{box-shadow:0 0 0 10px rgba(201,150,63,0)}}
+@keyframes fxSlide{from{transform:translateY(-70%);opacity:0}to{transform:none;opacity:1}}
+@keyframes fxUp{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.cd5>div{overflow:hidden}
 h1.t2p span{display:block;white-space:nowrap;color:inherit!important;background:none!important;font:inherit!important;padding:0!important;margin:0!important;border:0!important}
 #yr{display:flex;justify-content:center;align-items:center;gap:10px}
 #yr .ysep{display:block;width:5px;height:5px;border-radius:50%;background:#c9a24a}
@@ -691,10 +700,11 @@ let nxT = 0, nxS = 0;
 function tick(){ const el = $('next'); if (el.hidden || !nxT) return;
   const s = Math.ceil((nxT - RT().getTime()) / 1000); if (s <= 0) { nextCard(); return; }
   const q = u => el.querySelector(`[data-u=${u}]`); if (!q('s')) return;
-  q('h').textContent = ar(Math.floor(s / 3600)); q('m').textContent = ar(String(Math.floor(s % 3600 / 60)).padStart(2, '0')); q('s').textContent = ar(String(s % 60).padStart(2, '0'));
+  const setD = (e, v) => { if (e.textContent === v) return; e.textContent = v; e.classList.remove('in'); void e.offsetWidth; e.classList.add('in'); };
+  setD(q('h'), ar(Math.floor(s / 3600))); setD(q('m'), ar(String(Math.floor(s % 3600 / 60)).padStart(2, '0'))); setD(q('s'), ar(String(s % 60).padStart(2, '0')));
   { const b = el.querySelector('.pg i'); if (b && nxS) b.style.width = Math.max(2, Math.min(100, (RT().getTime() - nxS) / (nxT - nxS) * 100)).toFixed(1) + '%'; }
   const soon = s < 900; el.classList.toggle('soon', soon); el.querySelector('.alert').hidden = !soon; }
-const _render = render; render = function(){ _render(); nextCard(); };
+const _render = render; render = function(){ _render(); $('rows').querySelectorAll('.row').forEach((r, i) => { r.style.animationDelay = (i * 70) + 'ms'; r.classList.add('st'); }); nextCard(); };
 render(); setInterval(nextCard, 30000); setInterval(tick, 1000);
 /* ===== تصحيح ساعة الجوال من وقت الخادم، والحساب دائمًا بتوقيت مكة ===== */
 (async () => { try { const t0 = Date.now(), r = await fetch(location.href.split('#')[0], { method: 'HEAD', cache: 'no-store' }), t1 = Date.now();
